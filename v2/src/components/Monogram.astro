@@ -1,0 +1,31 @@
+---
+interface Props {
+  size?: "sm" | "md" | "lg";
+  class?: string;
+  label?: string;
+}
+
+const {
+  size = "sm",
+  class: className = "",
+  label = "Nicholas Sobchak",
+} = Astro.props;
+
+const sizes = {
+  sm: "h-10 w-10 text-2xl",
+  md: "h-14 w-14 text-4xl",
+  lg: "h-24 w-24 text-[4rem]",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex shrink-0 select-none items-center justify-center rounded-full border border-gold/40 bg-black font-quotex leading-none text-gold shadow-[inset_0_0_24px_rgba(201,168,106,0.14)]",
+    sizes[size],
+    className,
+  ]}
+  role="img"
+  aria-label={label}
+>
+  <span class="translate-y-[0.04em]">N</span>
+</span>

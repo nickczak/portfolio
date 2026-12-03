@@ -1,0 +1,392 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import WorkCard from "../components/WorkCard.astro";
+import Monogram from "../components/Monogram.astro";
+import { asset, site, socials, url } from "../data/site";
+
+const featuredOrder = ["quickquill", "on-the-money", "kg2rag", "hashword", "c2-beacon"];
+const priority = (id: string) => {
+  const index = featuredOrder.indexOf(id);
+  return index === -1 ? featuredOrder.length : index;
+};
+
+const allProjects = await getCollection("projects");
+const projects = [...allProjects].sort(
+  (a, b) => priority(a.id) - priority(b.id) || a.id.localeCompare(b.id),
+);
+const selected = projects.slice(0, 3);
+
+const stats = [
+  { value: "1.28M", label: "words indexed in the QuickQuill Trie" },
+  { value: "10,000", label: "simulation paths per projection" },
+  { value: "4", label: "repositories shipped at ZipTip" },
+  { value: "2027", label: "B.S. Computer Science, UMBC" },
+];
+
+const capabilities = [
+  { area: "Languages", items: ["C++17", "Python", "Java", "TypeScript", "JavaScript", "SQL"] },
+  { area: "Frameworks", items: ["Spring Boot", "Angular", "React", "React Native"] },
+  { area: "Cloud", items: ["AWS Lambda", "API Gateway", "SAM", "Cognito", "CloudFormation"] },
+  { area: "Data", items: ["PostgreSQL", "SQLite", "DynamoDB"] },
+  { area: "Practice", items: ["Linux", "Docker", "Git", "GitHub Actions", "Catch2", "pytest"] },
+];
+
+const portrait = asset("self_img.png");
+const aboutImage = asset("heist-logo.jpg");
+---
+
+<Base>
+  <section class="relative pt-14 md:pt-20 lg:pt-24">
+    <div class="container-v2">
+      <div class="grid items-start gap-14 md:grid-cols-12 md:gap-10">
+        <div class="md:col-span-7">
+          <p class="eyebrow flex items-center gap-4" data-reveal>
+            <span class="h-px w-10 bg-gold/50" aria-hidden="true"></span>
+            Eldersburg, Maryland
+          </p>
+
+          <h1
+            class="display mt-7 text-[clamp(2.7rem,7.2vw,5.2rem)] text-white"
+            data-reveal
+            style="--reveal-delay:60ms"
+          >
+            Nicholas<br />Sobchak
+          </h1>
+
+          <p
+            class="mt-7 font-serif text-[clamp(1.45rem,3vw,1.9rem)] italic leading-snug text-gold"
+            data-reveal
+            style="--reveal-delay:120ms"
+          >
+            Software engineer, working close to the metal.
+          </p>
+
+          <p
+            class="mt-6 max-w-xl font-serif text-xl leading-relaxed text-parchment/80 md:text-[1.35rem]"
+            data-reveal
+            style="--reveal-delay:180ms"
+          >
+            I build systems that hold up under load and stay readable a year
+            later — a C++17 dictionary engine serving 1.28M words, Monte Carlo
+            projections at 10,000 paths per request, and serverless APIs on AWS.
+          </p>
+
+          <div
+            class="mt-9 flex flex-wrap items-center gap-3"
+            data-reveal
+            style="--reveal-delay:240ms"
+          >
+            <a href={url("/projects")} class="btn btn-primary">
+              Selected work
+              <svg width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true">
+                <path d="M0 4h12M9 1l3 3-3 3" stroke="currentColor" stroke-width="1"></path>
+              </svg>
+            </a>
+            <a href={url("/resume")} class="btn">Résumé</a>
+          </div>
+
+          <div
+            class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
+            data-reveal
+            style="--reveal-delay:300ms"
+          >
+            {
+              socials.map(({ label, href }) => (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted transition-colors duration-200 hover:text-gold"
+                >
+                  {label}
+                  <span class="text-gold-deep transition-transform duration-200 group-hover:-translate-y-0.5">
+                    ↗
+                  </span>
+                </a>
+              ))
+            }
+            <a
+              href={`mailto:${site.email}`}
+              class="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted transition-colors duration-200 hover:text-gold"
+            >
+              {site.email}
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-5" data-reveal style="--reveal-delay:200ms">
+          <div class="relative mx-auto w-full max-w-[19.5rem] md:mr-0">
+            <div
+              class="absolute -inset-3 rounded-t-[14rem] border border-gold/20"
+              aria-hidden="true"
+            >
+            </div>
+            <div
+              class="relative overflow-hidden rounded-t-[13rem] border border-gold/45 bg-surface p-2"
+            >
+              <img
+                src={portrait}
+                alt="Portrait of Nicholas Sobchak"
+                width={1179}
+                height={2556}
+                class="aspect-[4/5] w-full rounded-t-[12.5rem] object-cover object-[62%_18%]"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/50 via-transparent to-transparent"
+                aria-hidden="true"
+              >
+              </div>
+            </div>
+            <div
+              class="mt-5 flex items-center justify-between font-mono text-[0.55rem] uppercase tracking-[0.22em] text-muted"
+            >
+              <span>Portrait · 2026</span>
+              <span class="text-gold-deep">UMBC ’27</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dl
+        class="mt-16 grid grid-cols-2 border-b border-line md:mt-20 md:grid-cols-4"
+        data-reveal
+      >
+        {
+          stats.map((stat, i) => (
+            <div
+              class:list={[
+                "border-line px-1 py-7 md:border-l md:px-7 md:first:border-l-0 md:first:pl-0",
+                i % 2 === 1 && "border-l pl-5 md:pl-7",
+                i >= 2 && "border-t md:border-t-0",
+              ]}
+            >
+              <dt class="sr-only">{stat.label}</dt>
+              <dd>
+                <span class="block font-display text-[1.9rem] leading-none text-gold md:text-[2.1rem]">
+                  {stat.value}
+                </span>
+                <span class="mt-3 block max-w-[13rem] font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.16em] text-muted">
+                  {stat.label}
+                </span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="work-heading">
+    <SectionHeader
+      index="01"
+      label="Selected work"
+      title="Products, engines, and experiments."
+      id="work-heading"
+      href={url("/projects")}
+      linkLabel="All projects"
+    />
+
+    <div class="mt-2 divide-y divide-line">
+      {
+        selected.map((project, i) => (
+          <WorkCard project={project} index={i + 1} />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="experience-heading">
+    <SectionHeader
+      index="02"
+      label="Experience"
+      title="Where I'm building now."
+      id="experience-heading"
+    />
+
+    <div class="mt-10 grid gap-10 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-4" data-reveal>
+        <img
+          src={asset("ziptip-logo.png")}
+          alt="ZipTip logo"
+          width={499}
+          height={504}
+          class="h-16 w-16 object-contain md:h-20 md:w-20"
+        />
+        <h3 class="mt-5 font-serif text-2xl leading-snug text-white">
+          Founding Software Developer
+        </h3>
+        <p class="mt-1 font-serif text-xl text-gold">ZipTip</p>
+        <p class="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+          Dec 2025 — Present
+        </p>
+        <p class="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted/70">
+          Remote / Westminster, MD
+        </p>
+        <a href={url("/ziptip")} class="link-arrow mt-7">
+          The ZipTip story
+          <svg width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true">
+            <path d="M0 4h12M9 1l3 3-3 3" stroke="currentColor" stroke-width="1"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="md:col-span-8" data-reveal style="--reveal-delay:100ms">
+        <p class="max-w-2xl font-serif text-xl leading-relaxed text-parchment/80">
+          ZipTip is a cashless tipping platform for hospitality workers. I joined
+          as its founding developer and built the scan API at the centre of the
+          product — the pipeline that turns a QR touchpoint into a tipper’s page
+          in one redirect.
+        </p>
+
+        <ul class="mt-8">
+          {
+            [
+              "Serverless scan API on AWS Lambda, API Gateway, and DynamoDB with authentication and custom-domain routing.",
+              "AWS SAM CI/CD pipelines with OIDC auth, Route 53 DNS updates, and rollback support across dev and prod.",
+              "Typed API contracts and an inject() migration across 28 Angular files; shared lint tooling for the team.",
+              "pytest and Catch-style coverage for backend services, plus Open Graph previews for every shared tip link.",
+            ].map((bullet) => (
+              <li class="flex gap-4 border-t border-line py-4 font-serif text-lg leading-relaxed text-parchment/75">
+                <span class="mt-3 h-px w-5 shrink-0 bg-gold/60" aria-hidden="true" />
+                <span>{bullet}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="capabilities-heading">
+    <SectionHeader
+      index="03"
+      label="Capabilities"
+      title="Chosen for the problem, not the trend."
+      id="capabilities-heading"
+    />
+
+    <dl class="mt-8">
+      {
+        capabilities.map((group) => (
+          <div
+            class="grid gap-2 border-b border-line py-6 sm:grid-cols-[11rem_1fr] sm:gap-8"
+            data-reveal
+          >
+            <dt class="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-gold">
+              {group.area}
+            </dt>
+            <dd class="font-serif text-xl leading-snug text-parchment/85">
+              {group.items.join("  ·  ")}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="about-heading">
+    <SectionHeader index="04" label="About" title="Curiosity, applied." id="about-heading" />
+
+    <div class="mt-12 grid gap-12 md:grid-cols-12 md:gap-10">
+      <div class="md:col-span-4" data-reveal>
+        <div class="w-40 rounded-t-[9rem] border border-gold/35 bg-surface p-1.5 md:w-48">
+          <img
+            src={aboutImage}
+            alt="Illustration of a figure in a hat"
+            width={1125}
+            height={1493}
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full rounded-t-[8.5rem]"
+          />
+        </div>
+        <p class="mt-4 font-mono text-[0.55rem] uppercase tracking-[0.22em] text-muted">
+          A study in shadows
+        </p>
+      </div>
+
+      <div class="md:col-span-7 md:col-start-6" data-reveal style="--reveal-delay:100ms">
+        <p class="font-serif text-[clamp(1.35rem,2.6vw,1.7rem)] leading-relaxed text-parchment/90">
+          I’m a curious person who enjoys solving problems and building practical
+          projects. I love detective shows — especially <em>White Collar</em> —
+          which shaped my interest in security. I’m also a musician with a
+          fascination for classical music, and I play ice hockey at UMBC.
+        </p>
+        <p class="mt-6 max-w-2xl font-serif text-lg leading-relaxed text-muted">
+          That mix shows up in the work: reading the provider’s documentation
+          before writing the handler, running the tests before trusting the
+          deploy, and keeping the design tight enough that every new screen
+          looks like it belongs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="writing-heading">
+    <SectionHeader
+      index="05"
+      label="Writing"
+      title="Notes from the build."
+      id="writing-heading"
+      href={url("/projects")}
+      linkLabel="Browse the archive"
+    />
+
+    <ol class="mt-4">
+      {
+        projects.map((project, i) => (
+          <li class="border-b border-line" data-reveal>
+            <a
+              href={url(`/projects/${project.id}`)}
+              class="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-2 py-5 sm:grid-cols-[3rem_7rem_1fr_auto] sm:gap-6 sm:py-6"
+            >
+              <span class="hidden font-mono text-[0.6rem] tracking-[0.2em] text-gold-deep sm:col-start-1 sm:block">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="col-start-1 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted sm:col-start-2">
+                {project.data.date}
+              </span>
+              <span class="col-start-2 row-start-1 text-right font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted/80 sm:col-start-4 sm:text-left">
+                {project.data.readingTime} min
+              </span>
+              <span class="col-span-2 row-start-2 font-serif text-xl leading-snug text-parchment transition-colors duration-200 group-hover:text-gold sm:col-span-1 sm:col-start-3 sm:row-start-1 md:text-[1.4rem]">
+                {project.data.title}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="contact-heading">
+    <div class="border-t border-line pt-12 md:pt-16" data-reveal>
+      <div class="grid gap-10 md:grid-cols-12 md:items-end">
+        <div class="md:col-span-8">
+          <p class="eyebrow eyebrow-gold">06 — Contact</p>
+          <h2
+            id="contact-heading"
+            class="mt-5 font-serif text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.05] text-white"
+          >
+            Let’s build something <em class="text-gold">together.</em>
+          </h2>
+          <a
+            href={`mailto:${site.email}`}
+            class="mt-7 inline-block border-b border-gold/40 pb-1 font-serif text-xl text-parchment transition-colors duration-200 hover:border-gold hover:text-gold md:text-2xl"
+          >
+            {site.email}
+          </a>
+        </div>
+        <div class="flex items-center gap-5 md:col-span-4 md:justify-end">
+          <Monogram size="md" />
+          <p class="font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.18em] text-muted">
+            Eldersburg, MD<br />
+            Open to conversations
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

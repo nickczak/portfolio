@@ -1,0 +1,120 @@
+---
+import Monogram from "./Monogram.astro";
+import { nav, site, url } from "../data/site";
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const cleanPath =
+  BASE !== "" && currentPath.startsWith(BASE)
+    ? currentPath.slice(BASE.length) || "/"
+    : currentPath;
+
+const isActive = (href: string) =>
+  href === "/" ? cleanPath === "/" : cleanPath === href || cleanPath.startsWith(`${href}/`);
+---
+
+<header class="site-header sticky top-0 z-50 border-b border-line/80 bg-void/85 backdrop-blur-md">
+  <div
+    class="container-v2 grid h-[4.75rem] grid-cols-[auto_1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]"
+  >
+    <a
+      href={url("/")}
+      class="group flex items-center gap-3.5 justify-self-start"
+      aria-label="Home"
+    >
+      <Monogram size="sm" class="transition-colors duration-300 group-hover:border-gold/70" />
+      <span class="hidden flex-col leading-none lg:flex">
+        <span class="font-display text-[0.82rem] tracking-[0.2em] text-parchment">
+          NICHOLAS SOBCHAK
+        </span>
+        <span class="mt-1.5 font-mono text-[0.5rem] uppercase tracking-[0.3em] text-muted">
+          Software Engineer
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-9 md:flex md:justify-self-center" aria-label="Primary">
+      {
+        nav.map(({ label, href }) => (
+          <a
+            href={url(href)}
+            aria-current={isActive(href) ? "page" : undefined}
+            class:list={[
+              "group relative py-2 font-mono text-[0.62rem] uppercase tracking-[0.24em] transition-colors duration-200",
+              isActive(href) ? "text-gold" : "text-muted hover:text-parchment",
+            ]}
+          >
+            {label}
+            <span
+              class:list={[
+                "absolute inset-x-0 bottom-0 h-px origin-left bg-gold transition-transform duration-300",
+                isActive(href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+              ]}
+              aria-hidden="true"
+            />
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3 justify-self-end">
+      <a
+        href={`mailto:${site.email}`}
+        class="hidden border border-line px-4 py-2.5 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted transition-colors duration-200 hover:border-gold/50 hover:text-gold lg:inline-flex"
+      >
+        Get in touch
+      </a>
+
+      <details class="mobile-menu relative md:hidden">
+        <summary
+          class="flex cursor-pointer list-none items-center gap-2 border border-line px-3.5 py-2.5 font-mono text-[0.58rem] uppercase tracking-[0.2em] text-muted"
+        >
+          Menu
+          <svg width="10" height="7" viewBox="0 0 10 7" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1" />
+          </svg>
+        </summary>
+        <nav
+          aria-label="Mobile"
+          class="absolute right-0 top-[calc(100%+0.85rem)] w-[min(17rem,calc(100vw-3rem))] border border-line bg-ink p-2 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+        >
+          {
+            nav.map(({ label, href }, i) => (
+              <a
+                href={url(href)}
+                aria-current={isActive(href) ? "page" : undefined}
+                class:list={[
+                  "flex items-baseline justify-between border-b border-line-soft px-3 py-3.5 last:border-0",
+                  "font-serif text-xl transition-colors duration-200",
+                  isActive(href) ? "text-gold" : "text-parchment hover:text-gold",
+                ]}
+              >
+                {label}
+                <span class="font-mono text-[0.55rem] tracking-[0.2em] text-gold-deep">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </a>
+            ))
+          }
+          <a
+            href={`mailto:${site.email}`}
+            class="px-3 py-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted"
+          >
+            {site.email}
+          </a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu[open] summary {
+    color: var(--color-gold);
+    border-color: rgba(201, 168, 106, 0.5);
+  }
+</style>

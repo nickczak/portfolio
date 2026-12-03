@@ -1,0 +1,118 @@
+---
+import "@fontsource-variable/cinzel";
+import "@fontsource-variable/cormorant";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import "../styles/print.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { asset, site, socials } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Nicholas Sobchak — Software Engineer",
+  description = "Portfolio of Nicholas Sobchak, a software engineer working in C++, Java, and Python — native engines, serverless APIs, and carefully built products.",
+} = Astro.props;
+
+const favicon = asset("favicon.png");
+const touchIcon = asset("apple-touch-icon.png");
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  url: Astro.url.href,
+  address: { "@type": "PostalAddress", addressLocality: "Eldersburg", addressRegion: "MD" },
+  sameAs: socials.map((social) => social.href),
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Maryland, Baltimore County",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050403" />
+    <link rel="icon" type="image/png" href={favicon} />
+    <link rel="apple-touch-icon" href={touchIcon} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="relative min-h-dvh">
+    <a
+      href="#main"
+      class="skip-link sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:border focus:border-gold focus:bg-ink focus:px-5 focus:py-3 focus:font-mono focus:text-[0.65rem] focus:uppercase focus:tracking-[0.2em] focus:text-gold"
+    >
+      Skip to content
+    </a>
+
+    <div
+      class="hero-glow pointer-events-none absolute inset-x-0 top-0 z-0 h-[42rem] overflow-hidden"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute left-1/2 top-[-16rem] h-[38rem] w-[64rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(201,168,106,0.11),transparent)]"
+      >
+      </div>
+      <div class="absolute inset-x-0 top-0 h-px bg-line"></div>
+    </div>
+
+    <div class="relative z-10">
+      <Nav />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", () => {
+        const items = Array.from(document.querySelectorAll("[data-reveal]"));
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!("IntersectionObserver" in window) || reduce) {
+          items.forEach((item) => item.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+        );
+
+        items.forEach((item) => observer.observe(item));
+      });
+    </script>
+  </body>
+</html>

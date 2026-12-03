@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import { url } from "../../data/site";
+
+const featuredOrder = ["quickquill", "on-the-money", "kg2rag", "hashword", "c2-beacon"];
+const priority = (id: string) => {
+  const index = featuredOrder.indexOf(id);
+  return index === -1 ? featuredOrder.length : index;
+};
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => priority(a.id) - priority(b.id) || a.id.localeCompare(b.id),
+);
+
+const docs = await getCollection("docs");
+const docByProject = new Map(docs.map((doc) => [doc.data.project, doc]));
+---
+
+<Base
+  title="Projects — Nicholas Sobchak"
+  description="Case studies from Nicholas Sobchak: QuickQuill, On The Money, KG²RAG, Hashword, and C2 Beacon — native engines, finance tooling, and systems experiments."
+>
+  <section class="container-v2 pt-14 md:pt-20">
+    <p class="eyebrow flex items-center gap-4" data-reveal>
+      <span class="h-px w-10 bg-gold/50" aria-hidden="true"></span>
+      The archive
+    </p>
+
+    <div class="mt-6 grid gap-8 md:grid-cols-12 md:items-end" data-reveal>
+      <h1
+        class="font-serif text-[clamp(2.4rem,6vw,4rem)] leading-[1.02] text-white md:col-span-8"
+      >
+        Selected projects,<br />
+        <em class="text-gold">documented end to end.</em>
+      </h1>
+      <p
+        class="font-serif text-lg leading-relaxed text-muted md:col-span-4 md:text-xl"
+      >
+        Five builds across systems, finance, research, and security — each with a
+        written account of the decisions behind it.
+      </p>
+    </div>
+
+    <div class="mt-6 divide-y divide-line">
+      {
+        projects.map((project, i) => (
+          <WorkCard project={project} index={i + 1} />
+        ))
+      }
+    </div>
+
+    <div class="mt-16 border-t border-line pt-8" data-reveal>
+      <p class="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-muted">
+        Technical documentation
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        {
+          [...docByProject.values()].map((doc) => (
+            <a href={url(`/docs/${doc.id}`)} class="btn">
+              {doc.data.title.replace(" — Technical Documentation", "")}
+              <span class="text-gold-deep">↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

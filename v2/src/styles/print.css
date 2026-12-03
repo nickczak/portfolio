@@ -1,0 +1,406 @@
+/* Print — v2
+   ---------------------------------------------------------------------------
+   Screen is dark; paper is parchment. This sheet removes the site chrome,
+   flattens reveal and motion states so nothing prints blank, and gives the
+   résumé a single measured column that survives a page break.
+
+   Rules live outside Tailwind's layers, so plain selectors here win over the
+   utility classes used on screen without needing !important everywhere.
+--------------------------------------------------------------------------- */
+
+@page {
+  size: letter;
+  margin: 0.55in 0.6in;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #17130e !important;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  /* Screen-only chrome */
+  .site-header,
+  .site-footer,
+  .page-noise,
+  .hero-glow,
+  .skip-link {
+    display: none !important;
+  }
+
+  /* A reveal that never ran must not print invisible */
+  .js [data-reveal],
+  .js [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .container-v2 {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  /* Dark panels drop their background on paper; keep the type readable */
+  [class*="bg-ink"],
+  [class*="bg-surface"],
+  [class*="bg-void"] {
+    background-color: transparent !important;
+  }
+
+  main :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, figcaption, blockquote, td, th) {
+    color: #17130e !important;
+  }
+
+  /* Accent utilities are tuned for a dark screen; darken them for paper */
+  [class*="text-gold"] {
+    color: #6b5836 !important;
+  }
+
+  [class*="text-muted"] {
+    color: #554f45 !important;
+  }
+
+  [class*="text-white"] {
+    color: #0f0d0a !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  img,
+  figure,
+  pre,
+  blockquote,
+  table,
+  tr {
+    break-inside: avoid;
+  }
+
+  /* Long-form articles and documentation */
+  .prose-v2 {
+    max-width: none;
+  }
+
+  .prose-v2 h2 {
+    margin-top: 18pt;
+    padding-top: 8pt;
+    border-top-color: #d8d2c4;
+    font-size: 14pt;
+  }
+
+  .prose-v2 h3 {
+    margin-top: 14pt;
+    font-size: 8pt;
+    color: #6b5836 !important;
+  }
+
+  .prose-v2 p,
+  .prose-v2 li {
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #17130e;
+  }
+
+  .prose-v2 a {
+    color: #17130e;
+  }
+
+  .prose-v2 a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #5d574b;
+    word-break: break-all;
+  }
+
+  .prose-v2 code {
+    background: #f7f4ed !important;
+    border-color: #ddd7c9 !important;
+    color: #6b4f22 !important;
+  }
+
+  .prose-v2 pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    background: #f7f4ed !important;
+    border-color: #ddd7c9 !important;
+    font-size: 8.5pt;
+  }
+
+  .prose-v2 pre code {
+    border: 0 !important;
+    background: transparent !important;
+    color: #26211a !important;
+  }
+
+  .prose-v2 table {
+    display: table;
+    overflow: visible;
+    font-size: 8pt;
+  }
+
+  .prose-v2 th,
+  .prose-v2 td {
+    border-color: #ddd7c9 !important;
+  }
+
+  .prose-v2 blockquote {
+    border-left-color: #b9b1a0;
+    color: #3a342b;
+  }
+
+  /* ------------------------------------------------------------------ Résumé */
+
+  .resume-page {
+    padding-top: 0 !important;
+    color: #17130e !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-page .eyebrow {
+    margin: 0 !important;
+    font-size: 7pt !important;
+    letter-spacing: 0.24em !important;
+    color: #6f6656 !important;
+  }
+
+  .resume-page .resume-head {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+
+  .resume-page .resume-actions {
+    display: none !important;
+  }
+
+  .resume-page h1 {
+    margin: 0;
+    font-size: 21pt;
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    color: #0f0d0a !important;
+  }
+
+  .resume-page .resume-title {
+    margin-top: 3pt !important;
+    font-size: 11pt;
+    line-height: 1.3;
+    color: #6b5836 !important;
+  }
+
+  .resume-page .resume-contact {
+    margin-top: 9pt !important;
+    padding: 6pt 0 !important;
+    border-top: 1px solid #c9c2b4 !important;
+    border-bottom: 1px solid #c9c2b4 !important;
+    gap: 3pt 14pt !important;
+    font-size: 7pt !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .resume-page .resume-contact li {
+    gap: 14pt !important;
+    font-size: 7pt;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    color: #443f36 !important;
+  }
+
+  /* Rule glyphs between contact items leave a stray bar when the row wraps */
+  .resume-page .resume-contact li span[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  /* One column: a two-column grid cannot hold its alignment across a page break */
+  .resume-page .resume-body {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+
+  .resume-page .resume-side {
+    margin-top: 0 !important;
+  }
+
+  .resume-page .resume-side > div {
+    position: static !important;
+  }
+
+  /* The screen rail spaces sections with space-y-12; on paper the rule does it */
+  .resume-page .resume-side > div > section {
+    margin-block: 0 !important;
+  }
+
+  .resume-page section {
+    margin-top: 0 !important;
+  }
+
+  .resume-page h2 {
+    margin: 12pt 0 0 !important;
+    padding-top: 5pt !important;
+    border-top: 1px solid #b9b1a0 !important;
+    font-family: var(--font-mono) !important;
+    font-size: 7.5pt !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.24em !important;
+    text-transform: uppercase;
+    color: #7d6435 !important;
+  }
+
+  .resume-page article {
+    margin-top: 8pt !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+
+  .resume-page article + article {
+    margin-top: 10pt !important;
+    padding-top: 9pt !important;
+    border-top: 1px solid #ddd7c9 !important;
+  }
+
+  .resume-page h3 {
+    margin: 0 !important;
+    font-size: 11pt !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    color: #100d09 !important;
+  }
+
+  .resume-page h3 span {
+    font-weight: 400 !important;
+    color: #6b5836 !important;
+  }
+
+  .resume-page .resume-dates {
+    font-size: 7.5pt !important;
+    font-style: normal !important;
+    letter-spacing: 0.14em !important;
+    color: #6b5836 !important;
+    white-space: nowrap;
+  }
+
+  .resume-page .resume-meta {
+    margin-top: 2pt !important;
+    font-size: 7pt !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0.1em !important;
+    color: #5d574b !important;
+  }
+
+  .resume-page .resume-bullets {
+    margin-top: 4pt !important;
+  }
+
+  .resume-page .resume-bullet {
+    gap: 7pt !important;
+    padding: 2pt 0 !important;
+    border-top: 1px solid #e9e4d8 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.42 !important;
+    color: #2a251e !important;
+    break-inside: avoid;
+  }
+
+  .resume-page .resume-bullet > span:first-child {
+    margin-top: 4.5pt !important;
+    width: 8pt !important;
+    background-color: #b39a63 !important;
+  }
+
+  .resume-page .resume-bullet > span:last-child {
+    max-width: none !important;
+  }
+
+  /* Sidebar sections follow the experience and projects in one flow */
+  .resume-page .resume-side h3 {
+    font-size: 10pt !important;
+  }
+
+  .resume-page .resume-side section > div {
+    margin-top: 5pt !important;
+    padding-top: 4pt !important;
+    border-top-color: #ddd7c9 !important;
+    break-inside: avoid;
+  }
+
+  .resume-page .resume-side section > p {
+    border-top-color: #e9e4d8 !important;
+    break-inside: avoid;
+  }
+
+  .resume-page .resume-side h3 + p {
+    font-style: italic;
+    color: #3a342b !important;
+  }
+
+  .resume-page .resume-side p {
+    margin-top: 2pt !important;
+    font-size: 9.5pt !important;
+    line-height: 1.42 !important;
+    color: #2a251e !important;
+  }
+
+  .resume-page .resume-side p span {
+    font-size: 7pt !important;
+    letter-spacing: 0.14em !important;
+    color: #5d574b !important;
+  }
+
+  .resume-page .resume-side dl {
+    margin-top: 4pt !important;
+  }
+
+  .resume-page .resume-side dl > div {
+    padding: 3pt 0 !important;
+    border-top: 1px solid #e9e4d8 !important;
+  }
+
+  .resume-page .resume-side dt {
+    font-size: 7pt !important;
+    letter-spacing: 0.14em !important;
+    color: #4f493e !important;
+  }
+
+  .resume-page .resume-side dd {
+    margin-top: 1pt !important;
+    font-size: 9.5pt !important;
+    line-height: 1.42 !important;
+    color: #2a251e !important;
+  }
+}

@@ -1,0 +1,102 @@
+---
+import Monogram from "./Monogram.astro";
+import { nav, site, socials, url } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer mt-24 border-t border-line bg-ink/60">
+  <div class="container-v2 py-14 md:py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-4">
+          <Monogram size="md" />
+          <div>
+            <p class="font-display text-sm tracking-[0.18em] text-parchment">
+              NICHOLAS SOBCHAK
+            </p>
+            <p class="mt-2 font-mono text-[0.55rem] uppercase tracking-[0.28em] text-muted">
+              Software Engineer · Eldersburg, MD
+            </p>
+          </div>
+        </div>
+        <p class="mt-7 max-w-xs font-serif text-lg leading-relaxed text-muted">
+          Building careful systems — native engines, typed APIs, and interfaces
+          that stay legible long after launch.
+        </p>
+      </div>
+
+      <nav class="md:col-span-3" aria-label="Footer">
+        <p class="eyebrow eyebrow-gold">Navigate</p>
+        <ul class="mt-5 space-y-3">
+          {
+            nav.map(({ label, href }) => (
+              <li>
+                <a
+                  href={url(href)}
+                  class="font-serif text-lg text-parchment/85 transition-colors duration-200 hover:text-gold"
+                >
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="md:col-span-4">
+        <p class="eyebrow eyebrow-gold">Elsewhere</p>
+        <ul class="mt-5 space-y-3">
+          {
+            socials.map(({ label, href }) => (
+              <li>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-2 font-serif text-lg text-parchment/85 transition-colors duration-200 hover:text-gold"
+                >
+                  {label}
+                  <svg
+                    width="9"
+                    height="9"
+                    viewBox="0 0 9 9"
+                    fill="none"
+                    class="text-gold-deep transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 8V1h7M2 7l6-6" stroke="currentColor" stroke-width="1" />
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href={`mailto:${site.email}`}
+              class="font-serif text-lg text-parchment/85 transition-colors duration-200 hover:text-gold"
+            >
+              {site.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-14 flex flex-col gap-4 border-t border-line pt-7 font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>&copy; {year} {site.name}. All rights reserved.</p>
+      <p class="flex items-center gap-2">
+        <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60 motion-reduce:animate-none"
+          ></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold"></span>
+        </span>
+        Available for conversations
+      </p>
+      <p class="text-muted/70">Built with Astro · Tailwind CSS</p>
+    </div>
+  </div>
+</footer>

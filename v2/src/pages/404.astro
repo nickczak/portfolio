@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import Monogram from "../components/Monogram.astro";
+import { site, url } from "../data/site";
+---
+
+<Base title="Not found — Nicholas Sobchak" description="This page is not in the archive.">
+  <section class="container-v2 flex min-h-[62vh] flex-col items-center justify-center py-24 text-center">
+    <Monogram size="md" />
+    <p class="eyebrow mt-8">Error 404</p>
+    <h1 class="display mt-5 text-[clamp(2.6rem,8vw,4.5rem)] text-white">
+      Page not found
+    </h1>
+    <p class="mt-5 max-w-md font-serif text-xl leading-relaxed text-muted">
+      This page isn’t in the archive — but the work is. Start from the desk.
+    </p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a href={url("/")} class="btn btn-primary">Return home</a>
+      <a href={url("/projects")} class="btn">Browse projects</a>
+      <a href={`mailto:${site.email}`} class="btn">Email me</a>
+    </div>
+  </section>
+</Base>

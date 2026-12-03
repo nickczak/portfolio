@@ -1,0 +1,359 @@
+---
+import Base from "../layouts/Base.astro";
+import Monogram from "../components/Monogram.astro";
+import { asset, site, url } from "../data/site";
+
+const repoChips = ["provider-api", "serviceProviderApp", "ZipTipTipperPage"];
+const stackChips = ["AWS Lambda", "API Gateway", "DynamoDB", "AWS SAM", "Angular", "Python"];
+
+const stats = [
+  { value: "$750M", label: "in tips missed each year because guests carry no cash" },
+  { value: "40", label: "commits across the platform between Dec 2025 and Aug 2026" },
+  { value: "3", label: "repositories owned: API, provider app, tipper page" },
+  { value: "1", label: "scan pipeline built greenfield, end to end" },
+];
+
+const steps = [
+  {
+    index: "01",
+    title: "It starts with a tap",
+    body: "A guest scans or taps their phone to a ZipTip Touchpoint. Instantly, the service professional’s profile appears on screen — no clunky app downloads required.",
+  },
+  {
+    index: "02",
+    title: "Then comes the tip",
+    body: "The guest selects from three smart, pre-set tip amounts or enters a custom gratuity of their own.",
+  },
+  {
+    index: "03",
+    title: "Done",
+    body: "That’s it. Really. By that evening, funds are deposited directly into the service pro’s account or routed to the operator’s ERP for payroll — no cash required.",
+  },
+];
+
+const workstreams = [
+  {
+    title: "The scan API",
+    kicker: "The headline piece",
+    body:
+      "The product’s core magic is the QR touchpoint: a guest scans a code and the professional’s tipping profile appears instantly. That redirection pipeline was greenfield, and I built it end to end. A scannable id like scan.ziptip.io/scanable[ID] resolves to tip.ziptip.io/id/[accountID] as an HTTP redirect, fast.",
+    bullets: [
+      "Created the ZipTipScannables DynamoDB table as the touchpoint registry.",
+      "Wrote a Lambda with scoped permissions to read the scannables and user tables, map id → account, and answer with a redirect.",
+      "Wired a custom ScanApiEndpoint behind API Gateway with scan.ziptip.io mapped to the stage — including the DNS round-trip where dev and prod mappings disagreed.",
+      "Added authentication to the redirect flow so the Authorization header is honoured before redirecting, keeping the surface from becoming an open proxy.",
+      "Shipped unit coverage for the router in tests/touchpoint/router/unit/test_router.py.",
+    ],
+  },
+  {
+    title: "Authentication & signup",
+    kicker: "Learning to read the provider",
+    body:
+      "The original signup flow used Username = phone, which the Cognito user-pool client rejects with an InvalidParameter error as soon as phone formatting varies. I switched the identity to email, aligned the handler with what the pool actually accepts, and made the failure impossible to reintroduce silently.",
+    bullets: [
+      "Wrote phone normalisation and validation as a reusable validator instead of inline string checks.",
+      "Added JSON request tests around AuthSignUpFunction so the handler’s contract is pinned down.",
+      "Handled duplicate IDs so a re-submitted signup fails cleanly instead of corrupting state.",
+    ],
+  },
+  {
+    title: "Open Graph previews",
+    kicker: "A small touch that travels",
+    body:
+      "Every tip link shares a message on social, so I added Open Graph tags for rich link previews with generated message graphics, then refined the placard-drawing logic and cleaned up the response builders that serve them. A tipped message now pastes with a real preview card instead of a bare URL.",
+    bullets: [],
+  },
+  {
+    title: "CI/CD pipeline",
+    kicker: "Insurance that matures quietly",
+    body:
+      "I built and iterated on the AWS SAM pipeline configuration for dev and prod, fixing the prod dependency ordering that broke deploy chains and enabling rollback support so a bad deploy can be undone rather than hotfixed blind.",
+    bullets: [
+      "Debugged the boto3 credential error in CI and added the test configuration that made the suite run green.",
+      "Removed stale aws-sam and auth roots, and resolved branch drift between nick, main, and dev.",
+    ],
+  },
+  {
+    title: "The provider app",
+    kicker: "A town-level refactor",
+    body:
+      "serviceProviderApp is an Angular 20 + Capacitor app for the professionals themselves: signup, Stripe onboarding handoff, SMS/Cognito passwordless auth, profile creation, band QR linking, pool-tip claiming, and a dashboard QR that can be added to Apple Wallet.",
+    bullets: [
+      "Introduced ESLint, Prettier, and a Husky pre-commit hook; added a mobile-first .browserslistrc and consolidated environment config.",
+      "Landed the largest single commit of my time there: 28 files, +660/−540, migrating services to inject() and putting a typed contract on every API response the app consumes.",
+      "Replaced synthetic identifiers in band-linking tests so they assert on real data shapes, corrected the Amplify Node runtime, and removed Husky again when pre-commit proved more ceremony than value.",
+    ],
+  },
+];
+
+const lessons = [
+  {
+    title: "Redirects are a product feature, not plumbing",
+    body: "The scan flow had to be fast, authenticated, and testable — so it’s a real Lambda with real tests and real domain routing.",
+  },
+  {
+    title: "Read the provider’s docs before writing the handler",
+    body: "The phone-identifier assumption cost a debugging session that the docs would have saved outright.",
+  },
+  {
+    title: "Typed contracts beat any",
+    body: "A migration that touches 28 files pays off every time a service or endpoint changes shape afterward.",
+  },
+  {
+    title: "Tooling is a product decision",
+    body: "ESLint, Prettier, and pre-commit set the bar for everyone merging into the app — and removing Husky when it stopped earning its place was the same judgment in reverse.",
+  },
+  {
+    title: "Pipelines earn rollback",
+    body: "CI/CD work that lets a deploy be undone is developer insurance.",
+  },
+];
+---
+
+<Base
+  title="ZipTip — Nicholas Sobchak"
+  description="ZipTip is a cashless tipping platform for hospitality workers. Nicholas Sobchak joined as founding software developer and built the scan API, authentication, and provider app tooling."
+>
+  <section class="container-v2 pt-10 md:pt-16">
+    <nav aria-label="Breadcrumb" class="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-muted">
+      <a href={url("/projects")} class="transition-colors hover:text-gold">Projects</a>
+      <span class="mx-2 text-gold-deep" aria-hidden="true">/</span>
+      <span class="text-parchment/70">ZipTip</span>
+    </nav>
+
+    <div class="mt-10 grid gap-12 md:grid-cols-12 md:gap-10">
+      <div class="md:col-span-7" data-reveal>
+        <p class="eyebrow eyebrow-gold">Founding software developer</p>
+        <h1
+          class="mt-5 font-serif text-[clamp(2.5rem,6.2vw,4.3rem)] leading-[1.02] text-white"
+        >
+          It starts with<br />
+          <em class="text-gold">a tap.</em>
+        </h1>
+        <p class="mt-7 max-w-xl font-serif text-xl leading-relaxed text-parchment/80 md:text-[1.35rem]">
+          ZipTip is the world’s first cashless tipping platform built purposely for
+          the hospitality ecosystem. Secure, scannable touchpoints tailored for
+          every position — rewarding great service without a single bill.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={site.ziptip} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Visit ZipTip
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href={`mailto:${site.email}`} class="btn">Talk about the build</a>
+        </div>
+      </div>
+
+      <aside class="md:col-span-5" data-reveal style="--reveal-delay:120ms">
+        <div class="border border-line bg-surface/50 p-7">
+          <img
+            src={asset("ziptip-logo.png")}
+            alt="ZipTip logo"
+            width={499}
+            height={504}
+            class="h-24 w-24 object-contain"
+          />
+          <dl class="mt-7 space-y-4">
+            <div class="flex items-baseline justify-between gap-4 border-t border-line pt-4">
+              <dt class="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted">Role</dt>
+              <dd class="font-serif text-lg text-parchment">Founding Software Developer</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 border-t border-line pt-4">
+              <dt class="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted">Since</dt>
+              <dd class="font-serif text-lg text-parchment">December 2025</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 border-t border-line pt-4">
+              <dt class="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted">Based</dt>
+              <dd class="font-serif text-lg text-parchment">Remote / Westminster, MD</dd>
+            </div>
+          </dl>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {stackChips.map((chip) => <li class="chip">{chip}</li>)}
+          </ul>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {repoChips.map((chip) => <li class="chip text-gold/80">{chip}</li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <dl
+      class="mt-16 grid grid-cols-2 border-b border-line md:mt-20 md:grid-cols-4"
+      data-reveal
+    >
+      {
+        stats.map((stat, i) => (
+          <div
+            class:list={[
+              "border-line px-1 py-7 md:border-l md:px-7 md:first:border-l-0 md:first:pl-0",
+              i % 2 === 1 && "border-l pl-5 md:pl-7",
+              i >= 2 && "border-t md:border-t-0",
+            ]}
+          >
+            <dt class="sr-only">{stat.label}</dt>
+            <dd>
+              <span class="block font-display text-[1.9rem] leading-none text-gold md:text-[2.1rem]">
+                {stat.value}
+              </span>
+              <span class="mt-3 block max-w-[14rem] font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.16em] text-muted">
+                {stat.label}
+              </span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="how-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+      <div>
+        <p class="eyebrow flex items-center gap-3">
+          <span class="text-gold-deep">01</span>
+          <span class="h-px w-6 bg-line" aria-hidden="true"></span>
+          <span>How it works</span>
+        </p>
+        <h2 id="how-heading" class="mt-4 font-serif text-[clamp(1.9rem,4.2vw,2.7rem)] text-white">
+          Three moves, no cash.
+        </h2>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-px md:grid-cols-3">
+      {
+        steps.map((step) => (
+          <div class="border-t border-line pt-6 md:border-t-0 md:border-l md:pl-7 md:first:border-l-0 md:first:pl-0" data-reveal>
+            <span class="font-mono text-[0.6rem] tracking-[0.25em] text-gold-deep">
+              {step.index}
+            </span>
+            <h3 class="mt-4 font-serif text-2xl text-parchment">{step.title}</h3>
+            <p class="mt-3 max-w-sm font-serif text-lg leading-relaxed text-parchment/70">
+              {step.body}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="mission-heading">
+    <div class="grid gap-10 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-4">
+        <p class="eyebrow flex items-center gap-3">
+          <span class="text-gold-deep">02</span>
+          <span class="h-px w-6 bg-line" aria-hidden="true"></span>
+          <span>The mission</span>
+        </p>
+        <h2 id="mission-heading" class="mt-4 font-serif text-[clamp(1.9rem,4vw,2.5rem)] leading-tight text-white">
+          Close the cash gap.
+        </h2>
+      </div>
+      <div class="md:col-span-7 md:col-start-6">
+        <p class="font-serif text-[clamp(1.3rem,2.5vw,1.6rem)] leading-relaxed text-parchment/85">
+          Hospitality workers rely on tips as a significant portion of their
+          income, yet cash tipping has been declining for years. Professionals
+          miss out on <strong class="font-semibold text-gold">$750,000,000</strong>
+          in tips each year because half of us don’t carry cash.
+        </p>
+        <p class="mt-6 font-serif text-lg leading-relaxed text-muted">
+          ZipTip exists to close that gap — making tipping as easy as tapping a
+          phone, so workers get fairly compensated for the service they provide.
+          It’s been a unique experience building a product from the ground up:
+          making foundational decisions that scale with the business, and seeing
+          direct impact on real workers who depend on the platform.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="built-heading">
+    <div class="border-b border-line pb-5">
+      <p class="eyebrow flex items-center gap-3">
+        <span class="text-gold-deep">03</span>
+        <span class="h-px w-6 bg-line" aria-hidden="true"></span>
+        <span>What I built</span>
+      </p>
+      <h2 id="built-heading" class="mt-4 font-serif text-[clamp(1.9rem,4.2vw,2.7rem)] text-white">
+        The pieces I can point to.
+      </h2>
+    </div>
+
+    <div class="mt-4">
+      {
+        workstreams.map((item) => (
+          <article class="grid gap-5 border-b border-line py-10 md:grid-cols-12 md:gap-8" data-reveal>
+            <div class="md:col-span-4">
+              <p class="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-gold-deep">
+                {item.kicker}
+              </p>
+              <h3 class="mt-3 font-serif text-[1.7rem] leading-tight text-white">{item.title}</h3>
+            </div>
+            <div class="md:col-span-8">
+              <p class="font-serif text-lg leading-relaxed text-parchment/80">{item.body}</p>
+              {item.bullets.length > 0 && (
+                <ul class="mt-5">
+                  {item.bullets.map((bullet) => (
+                    <li class="flex gap-4 border-t border-line-soft py-3 font-serif text-base leading-relaxed text-parchment/70">
+                      <span class="mt-2.5 h-px w-4 shrink-0 bg-gold/60" aria-hidden="true" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28" aria-labelledby="lessons-heading">
+    <div class="grid gap-10 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-4">
+        <p class="eyebrow flex items-center gap-3">
+          <span class="text-gold-deep">04</span>
+          <span class="h-px w-6 bg-line" aria-hidden="true"></span>
+          <span>What I learned</span>
+        </p>
+        <h2 id="lessons-heading" class="mt-4 font-serif text-[clamp(1.9rem,4vw,2.5rem)] leading-tight text-white">
+          Durable foundations, by default.
+        </h2>
+      </div>
+      <div class="md:col-span-7 md:col-start-6">
+        <ol>
+          {
+            lessons.map((lesson, i) => (
+              <li class="border-t border-line py-5">
+                <div class="flex gap-5">
+                  <span class="font-mono text-[0.6rem] tracking-[0.2em] text-gold-deep">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 class="font-serif text-xl text-parchment">{lesson.title}</h3>
+                    <p class="mt-1 font-serif text-base leading-relaxed text-muted">{lesson.body}</p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-v2 pt-20 md:pt-28">
+    <div class="border-t border-line pt-12 text-center" data-reveal>
+      <Monogram size="md" class="mx-auto" />
+      <p class="mt-6 font-serif text-[clamp(1.8rem,4.4vw,2.8rem)] leading-tight text-white">
+        Interested in the whole story?
+      </p>
+      <p class="mx-auto mt-4 max-w-xl font-serif text-lg leading-relaxed text-muted">
+        I’m always glad to talk through the scan pipeline, the typed contracts, or
+        what it takes to ship a product from zero.
+      </p>
+      <a href={`mailto:${site.email}`} class="btn mt-8">
+        {site.email}
+      </a>
+    </div>
+  </section>
+</Base>
