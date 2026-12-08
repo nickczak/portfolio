@@ -1,0 +1,51 @@
+---
+import Divider from "./Divider.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const screenshot = `${base}/blackarch-desktop.png`;
+---
+
+<section class="mx-auto w-full max-w-5xl px-6 pb-14 md:px-10" aria-labelledby="linux-environment-heading">
+  <Divider />
+  <div class="grid items-center gap-8 pt-10 sm:grid-cols-2 sm:gap-10">
+    <div>
+      <h2 id="linux-environment-heading" class="font-mono text-xs uppercase tracking-[0.3em] text-gold">
+        [ My Linux Setup ]
+      </h2>
+      <p class="mt-4 font-academic text-xl leading-relaxed text-parchment">
+        I run BlackArch on my laptop and CachyOS on my desktop. I use Hyprland on Wayland to
+        stay productive with keyboard shortcuts and tiled workspaces. I configure the system,
+        customize the desktop, and choose tools that work together so I can move quickly
+        between my terminal, editor, and browser.
+      </p>
+      <p class="mt-3 font-academic text-lg leading-relaxed text-parchment">
+        I chose BlackArch because I wanted to learn Arch Linux and explore security. Its
+        repository offers thousands of security tools and can be added to a standard Arch
+        installation. For me, using the BlackArch ISO was mostly a personal preference.
+      </p>
+      <p class="mt-3 font-mono text-xs leading-relaxed text-faded">
+        Hyprland · Waybar · Kitty · Rofi · Mako · Starship
+      </p>
+      <a
+        class="mt-4 inline-block font-mono text-xs text-gold underline underline-offset-4 hover:text-bone"
+        href="https://github.com/nickczak/blackarch-dotfiles"
+      >
+        View my dotfiles on GitHub
+      </a>
+    </div>
+    <figure>
+      <a href={screenshot} aria-label="View the full-size BlackArch screenshot">
+        <img
+          src={screenshot}
+          alt="BlackArch running Hyprland with a red-accented Waybar and Kitty terminal"
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+          class="h-auto w-full border border-charcoal"
+        />
+      </a>
+      <figcaption class="mt-3 font-mono text-xs text-faded">BlackArch laptop running Hyprland</figcaption>
+    </figure>
+  </div>
+</section>
