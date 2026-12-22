@@ -1,142 +1,109 @@
 ---
 name: "KG²RAG"
-title: "KG²RAG — Reducing Retrieval Noise in Knowledge Graph RAG"
-description: "Extending the open-source KG²RAG framework to investigate how irrelevant information introduced during knowledge-graph-guided retrieval affects question-answering performance. A pilot study explores semantic filtering, cross-encoder ranking, and graph-aware evidence recovery before planned multi-hop evaluation."
-status: "Neurosymbolic AI Research Project · In Progress"
-stack: ["Python", "Knowledge Graphs", "Sentence Transformers", "Semantic Similarity", "RAG", "HotpotQA"]
+title: "KG²RAG — Path-Aware Evidence Selection"
+description: "A held-out evaluation of path-aware evidence selection in KG²RAG. On 500 HotpotQA questions, path retrieval improved supporting-fact recall and answer F1, with a measured speed–token tradeoff."
+status: "Neurosymbolic AI Research Project · Completed"
+stack: ["Python", "Knowledge Graphs", "BGE Reranking", "RAG", "HotpotQA", "Llama 3"]
 href: "https://github.com/nickczak/KG2RAG-noise-retrieval"
 gif: "kgrag_final_demo.png"
-readingTime: 7
+readingTime: 8
 date: "10.29.2026"
 ---
 
 ## Reducing Retrieval Noise in KG²RAG
 
-*A pilot study of relevance filtering and graph recovery. Nicholas Sobchak · University of Maryland, Baltimore County · CMSC 491 Research Project · October 2026.*
+*Path-aware evidence selection and held-out evaluation. Nicholas Sobchak · University of Maryland, Baltimore County · CMSC 491 Research Project.*
 
-Knowledge Graph-Guided Retrieval Augmented Generation (KG²RAG) uses a knowledge graph to expand retrieved passages, but that expansion can also introduce irrelevant information. This project investigates three ways to select evidence: semantic similarity filtering (SEM), cross-encoder ranking (CROSS), and graph-aware recovery (GRAPH).
+KG²RAG expands dense-retrieved passages through a knowledge graph. The extra connections can add useful evidence, but they can also add sentences that share entities without helping answer the question. This project tests whether selecting short, seed-rooted paths can retain useful connections while limiting the evidence passed to the language model.
 
-In a pilot with one question and six handwritten passages, SEM retained five passages, CROSS retained three, and GRAPH recovered one connected passage for a total of four. These results illustrate how selection and recovery work. They do not yet establish an improvement in answer quality, evidence quality, token usage, or latency.
+On 500 held-out questions from HotpotQA’s development corpus, path retrieval increased answer F1 by **1.07 percentage points** and supporting-fact recall by **4.26 points** over the original KG²RAG baseline. Supporting-fact precision changed by just **+0.22 points**, while exact match fell by **0.40 points**. A separate 30-question timing check measured **4.51× lower mean query latency**, with **5.5% more tokens**. These results point to a recall and speed benefit with tradeoffs; they do not establish a broad or causal speedup.
 
-## Research Focus
+## Research Questions
 
-Retrieval-augmented generation (RAG) supplies a language model with passages relevant to a question. KG²RAG extends that process by identifying semantically relevant seed chunks, expanding along knowledge-graph relationships, and organizing the resulting evidence. Graph expansion can gather useful context, but a connection in the graph does not guarantee relevance to the current question.
+The study asks whether post-expansion selection can improve supporting-fact precision or recall, preserve answer quality, and reduce evidence or query costs. The baseline already performs graph expansion, groups related sentences, and reranks evidence with BGE. This experiment adds a selector on top of that system; it does not compare graph retrieval with ordinary dense retrieval.
 
-This project focuses on retrieval noise: evidence that does not help answer the query. I am investigating three questions:
+The project fork is based on upstream revision `66a28c0f` and changes the HotpotQA distractor runner. The results do not cover the separate full-wiki runner.
 
-1. Can semantic similarity screen out unrelated chunks?
-2. Can a question–passage cross-encoder distinguish answer relevance from general similarity?
-3. Can graph links recover useful indirect context that the other selectors exclude?
+## Selection Methods
 
-The original KG²RAG system already includes relevance-based organization and reranking of graph-derived evidence. My contribution is an experimental screening and recovery process, with the hypothesis that screening chunks while preserving useful paths could improve evidence precision and resource consumption.
+Initial comparisons explored sentence-level semantic filtering (SEM), raw cross-encoder filtering (CROSS), sequential SEM then CROSS, joint rank-percentile selection, score reuse, and path reuse. SEM and CROSS used `all-MiniLM-L6-v2` and `cross-encoder/ms-marco-MiniLM-L6-v2`. These were development approaches rather than the method in the final held-out comparison.
 
-## Background
+The final `path_reuse` selector reuses the dense retriever’s cosine scores and query vector, alongside BGE relevance scores. It converts both score lists to rank percentiles and combines them:
 
-Semantic RAG retrieves passages through vector similarity. Sentence-BERT provides a way to compare independently computed sentence embeddings using cosine similarity. For this pilot, I use `sentence-transformers/all-MiniLM-L6-v2`, a bi-encoder that produces a 384-dimensional vector for each text. Cosine similarity measures the alignment between the question and passage vectors.
+**Combined rank = 0.7 × BGE percentile + 0.3 × dense-similarity percentile.**
 
-The second model, `cross-encoder/ms-marco-MiniLM-L6-v2`, processes each question–passage pair jointly and produces a relevance-ranking score. This gives it a different role from the bi-encoder: it ranks a passage in the context of the specific question.
+Ranks make the two differently scaled scores comparable for ordering; the combined score is not a probability. Candidate sentences form a graph when extracted triples share a head or tail entity after normalization. Starting from the original dense-retrieval seeds, the selector considers endpoints in combined-rank order, finds each endpoint’s shortest route from any seed, and keeps the route if it fits within a four-sentence cap. Unreachable endpoints are skipped. The greedy selector does not revisit earlier choices, and it falls back to one seed if it selects no path.
 
-## Three Evidence-Selection Methods
+The intuition is to preserve a bridge sentence when it connects an original retrieved passage to a strong endpoint, even if that bridge is not highly ranked by itself.
 
-The pilot compares all three methods on the same six candidate chunks, numbered 0 through 5. It does not yet run the full retrieval-and-generation pipeline.
+## Evaluation Setup
 
-### Semantic Similarity (SEM)
+The final comparison used five dense-retrieval seeds and the same paragraph-graph cache, questions, models, and four-sentence evidence cap for both systems. Both passed evidence to Llama 3 8B at temperature zero, used `mxbai-embed-large` for embeddings, and ran `BAAI/bge-reranker-large` on CPU.
 
-The bi-encoder maps the question and each chunk into embedding vectors. Their cosine similarity is the dot product of those vectors divided by the product of their lengths.
+The selector was tuned on 500 HotpotQA distractor development questions, then evaluated on a separate set of 500 questions with non-overlapping IDs. This is a project-held-out split of the development corpus, not HotpotQA’s official test set. The tuning sample was used to choose five seeds and the four-sentence cap, so its results are development results. Saved question lists, model settings, graph hashes, predictions, scores, and timing records are available in the project repository.
 
-SEM retains every chunk with a cosine similarity of **0.50 or greater**. This tests semantic relatedness, but a related chunk does not necessarily contain evidence needed to answer the question.
+## Held-Out Results
 
-### Cross-Encoder Relevance (CROSS)
+| Metric | Baseline | Path retrieval | Change |
+| --- | ---: | ---: | ---: |
+| Answer exact match | 46.00% | 45.60% | −0.40 pp |
+| Answer F1 | 57.96% | 59.03% | +1.07 pp |
+| Supporting-fact precision | 45.08% | 45.30% | +0.22 pp |
+| Supporting-fact recall | 73.24% | 77.50% | +4.26 pp |
+| Supporting-fact F1 | 54.69% | 56.38% | +1.69 pp |
+| Mean total tokens per question | 318.50 | 325.47 | +2.2% |
 
-The cross-encoder reads the question and each candidate chunk together, then assigns a ranking score. In the pilot, it scores all six chunks and retains the **three highest-ranked passages**.
+Both systems completed all 500 questions without recorded failures. The clearest evidence-quality change was recall: path retrieval found more of the annotated supporting facts, while precision barely moved. It did not produce more exact answers.
 
-CROSS is evaluated separately from SEM; it is not a sequential filter applied only to SEM's output. Running CROSS only on SEM-retained chunks is a possible future efficiency experiment because joint question–passage scoring adds computation.
+A paired bootstrap over the 500 question IDs, with 10,000 resamples, gave these 95% intervals for path-minus-baseline changes:
 
-### Graph-Aware Evidence Recovery (GRAPH)
+| Metric | Difference | 95% interval |
+| --- | ---: | ---: |
+| Exact match | −0.40 pp | [−2.60, +1.80] |
+| Answer F1 | +1.07 pp | [−1.14, +3.26] |
+| Supporting-fact precision | +0.22 pp | [−1.17, +1.58] |
+| Supporting-fact recall | +4.26 pp | [+2.38, +6.20] |
+| Supporting-fact F1 | +1.69 pp | [+0.25, +3.20] |
 
-GRAPH starts with the CROSS-selected chunks and adds one-hop neighbors connected by an allowed relation. Edges may be followed in either direction, but their relation labels must belong to a manually defined allowlist.
+The intervals for recall and supporting-fact F1 stayed above zero in this resampling; the intervals for answer F1, exact match, and precision crossed zero. These intervals reflect question-sample uncertainty for the saved outputs, not run-to-run model or hardware variation.
 
-For example, an allowed link connects chunk 1, about Van Gogh's association with Post-Impressionism, to chunk 2, which describes that movement. Following this link restores chunk 2 after both SEM and CROSS exclude it.
+## Latency and Token Tradeoff
 
-This is a recovery mechanism based on manually defined graph links and permitted relations. It is not a general-purpose graph relevance classifier. Automating graph recovery remains a next step.
+Across all 500 held-out questions, observed mean query latency was 8.21 seconds for baseline and 1.86 seconds for path retrieval, while mean full pipeline time was 11.21 and 4.18 seconds. GPU placement was not verified as matching across those full runs, so these are observed timings rather than a clean estimate of selector speedup.
 
-## Pilot Setup
+A separate 30-question check verified the same observed model placement for both runs (Llama 3 at 92% GPU placement and the embedding model at 29%). Path retrieval was faster on 29 of 30 questions:
 
-The demonstration asks:
+| Timing metric | Baseline | Path retrieval |
+| --- | ---: | ---: |
+| Mean query latency | 13.06 s | 2.89 s |
+| Median query latency | 12.69 s | 2.80 s |
+| Mean full pipeline per question | 15.35 s | 5.21 s |
+| Mean Ollama generation | 0.35 s | 0.33 s |
+| Mean total tokens per question | 312.60 | 329.70 |
 
-> What artistic movement influenced Vincent van Gogh's Starry Night?
+The mean query-latency result is a **4.51× speedup** in this sample. Generation time was almost unchanged, suggesting the measured difference was mainly outside generation, though the experiment does not isolate which retrieval component caused it. The fixed run order (path first, baseline second) leaves room for order effects. Tokens increased 5.5% in this check, mostly from prompt tokens; across 500 questions they increased 2.2%. A four-sentence cap did not guarantee a smaller prompt.
 
-The expected short answer in this example is **Post-Impressionism**. The six passages were handwritten for illustration rather than sampled from HotpotQA.
+## Development and Interpretation
 
-The Python implementation uses the `sentence-transformers` library with these settings:
+In the initial 50-question comparison, a strict SEM threshold of 0.50 raised evidence precision but lowered recall and answer F1. CROSS had the best answer F1 and precision in that small run, but reduced supporting-fact recall by 14.70 points. This illustrated the risk of hard filtering: a sentence that is weak evidence alone can still connect a seed to useful context.
 
-- **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`.
-- **Ranking model:** `cross-encoder/ms-marco-MiniLM-L6-v2`.
-- **SEM threshold:** 0.50 cosine similarity.
-- **CROSS selection:** Top 3 passages from all six candidates.
-- **GRAPH recovery:** One hop through manually defined links with allowed relation labels.
+The final held-out comparison tested path retrieval against the original baseline, **not against CROSS**. It therefore does not show that the path selector outperforms CROSS. The early filter runs also had a different source fingerprint from the baseline, so their results are exploratory rather than clean matched comparisons.
 
-## Observed Results
+The results support a cautious reading: the path-reuse setup found more labeled supporting evidence in this held-out sample, and the matched-placement timing check was substantially faster. Precision barely changed, exact match slipped slightly, and token use rose. The quality gains cannot be attributed separately to path retention or score reuse because no ablation isolated those components. The selector also depends on extracted triples: a missing or incorrect entity link can create a bad path, and bridge sentences are not independently checked against the question.
 
-| ID | Passage topic | Cosine similarity | CROSS score | SEM | CROSS | GRAPH |
-| --- | --- | ---: | ---: | :---: | :---: | :---: |
-| 0 | Painting and artist | 0.765 | 4.198 | Yes | Yes | Yes |
-| 1 | Artist and movement | 0.647 | 0.811 | Yes | Yes | Yes |
-| 2 | Movement characteristics | 0.385 | -7.512 | No | No | Yes |
-| 3 | Sunflowers | 0.636 | -2.484 | Yes | No | No |
-| 4 | Night-sky description | 0.502 | -1.640 | Yes | Yes | Yes |
-| 5 | Residence in Arles | 0.548 | -4.261 | Yes | No | No |
+## Next Steps
 
-SEM selected **five of six chunks**. It retained the sunflower passage and the passage about Van Gogh's residence in Arles, although neither identifies the artistic movement.
+- Ablate path selection and score reuse to measure their separate contributions.
+- Add a token budget and test whether bridge retention still helps under a direct prompt-size constraint.
+- Repeat timing runs with alternating order and recorded model placement.
+- Compare selected paths with annotated supporting facts to understand the source of recall gains.
+- Test on a larger corpus and messier entity graphs, and compare directly with CROSS.
 
-CROSS selected **three chunks**, as configured, excluding both distractions. It also excluded the passage describing Post-Impressionism's characteristics, which received the lowest cross-encoder score.
+## Research Foundation
 
-GRAPH restored that movement description through the allowed link from chunk 1 to chunk 2, producing **four selected chunks**. Although the recovered passage does not directly connect Van Gogh's painting to the movement, it supplies context that could support a fuller explanation.
-
-No generative language model was run. The effect on answer quality and output length remains unknown.
-
-## What the Pilot Shows—and Its Limits
-
-### Similarity Is Not Answer Relevance
-
-The sunflower passage illustrates a limitation of similarity-only screening. A chunk can share the artist and general subject matter with the question without answering it. In this example, cross-encoder ranking separated those distractions from more directly related evidence.
-
-### Recovery Can Add Context Without Adding a Necessary Fact
-
-The recovered description explains Post-Impressionism, but the direct answer was already present in the evidence retained by SEM and CROSS. Recovering the passage demonstrates context preservation; it does not establish better answer correctness.
-
-A future recovery rule could require the edge itself to be contextually relevant to the query, helping distinguish useful neighbors from other graph connections.
-
-### Costs and Validity Still Need Measurement
-
-Cross-encoder ranking and graph processing could increase end-to-end latency. The pilot recorded neither latency nor token usage.
-
-The demonstration uses one question, six manually written chunks, a hand-labeled graph, and manually permitted relations. Since KG²RAG already performs graph-based organization and reranking, any claim of improvement requires a measured comparison against that baseline.
-
-## Going Forward with KG²RAG
-
-The proposed integration point is **after graph expansion and before evidence organization**. The planned benchmark is HotpotQA, the dataset used in the original KG²RAG research. Similarity thresholds, top-K selection, and relation-selection settings will be tuned on validation data.
-
-The evaluation will compare the original pipeline against the modified retrieval strategies using:
-
-- Supporting-fact precision, recall, and F1.
-- Answer accuracy and answer F1.
-- Input token usage.
-- Filtering overhead and end-to-end latency.
-
-The pilot illustrates three behaviors: semantic similarity retains broadly related text, a cross-encoder supplies a more question-aware ranking, and a graph rule can recover associated context. The next step is to automate graph recovery and test whether retrieval-noise reduction improves results on multi-hop questions.
-
-## Research Foundation and References
-
-*Based on the 2025 KG²RAG research implementation by Zhu et al. The original framework and published results belong to that work; this project investigates experimental retrieval-noise reduction strategies.*
+The work extends the original KG²RAG framework by Zhu et al.; the baseline and its published results belong to that research. The evaluation records and implementation are in the [project repository](https://github.com/nickczak/KG2RAG-noise-retrieval).
 
 - Zhu, X., Xie, Y., Liu, Y., Li, Y., and Hu, W. (2025). [Knowledge Graph-Guided Retrieval Augmented Generation](https://aclanthology.org/2025.naacl-long.449/). NAACL 2025, pp. 8912–8924.
 - Lewis, P., et al. (2020). [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). NeurIPS.
 - Yang, Z., et al. (2018). [HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering](https://aclanthology.org/D18-1259/). EMNLP 2018, pp. 2369–2380.
-- Zhu, X., et al. [KG2RAG source code](https://github.com/nju-websoft/KG2RAG). The baseline commit for the planned comparison has not yet been specified.
 - Reimers, N., and Gurevych, I. (2019). [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://aclanthology.org/D19-1410/). EMNLP-IJCNLP 2019, pp. 3982–3992.
-- [Sentence Transformers documentation](https://sbert.net/).
-- [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
-- [ms-marco-MiniLM-L6-v2 cross-encoder model card](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2).
-
-Follow the experimental extension on [GitHub](https://github.com/nickczak/KG2RAG-noise-retrieval).
