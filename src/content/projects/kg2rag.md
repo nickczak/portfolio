@@ -28,7 +28,7 @@ The first two questions are about whether the selected evidence is useful and wh
 
 **Table 1. Selection methods implemented in the project. The final held-out comparison evaluates `path_reuse`.**
 
-![Table 1: graphical chart of the paper results](../../kg2rag-table1.svg)
+<img src="../../kg2rag-table1.svg" alt="Table 1: graphical chart of the paper results" loading="lazy" />
 
 ## 2 Background and project scope
 
@@ -76,7 +76,7 @@ I measured answer exact match and token-level F1, plus supporting-fact precision
 
 **Table 2. Initial filters on the 50-question development sample. Evidence precision and recall are percentages; sentence count is the per-question mean.**
 
-![Table 2: graphical chart of the paper results](../../kg2rag-table2.svg)
+<img src="../../kg2rag-table2.svg" alt="Table 2: graphical chart of the paper results" loading="lazy" />
 
 ## 4 Development results
 
@@ -98,7 +98,7 @@ The tuning numbers look good, but I used this sample to choose the settings. I k
 
 **Table 3. Baseline and selected path configuration on the 500-question tuning sample.**
 
-![Table 3: graphical chart of the paper results](../../kg2rag-table3.svg)
+<img src="../../kg2rag-table3.svg" alt="Table 3: graphical chart of the paper results" loading="lazy" />
 
 ## 5 Held-out results
 
@@ -114,15 +114,15 @@ This makes me more cautious about the quality results. The intervals for answer 
 
 **Figure 2. Held-out metric comparison.** The path method’s clearest quality gain is supporting-fact recall. The precision change is very small, and exact match is slightly lower.
 
-![Figure 2 from the paper](../../kg2rag-figure2.svg)
+<img src="../../kg2rag-figure2.svg" alt="Figure 2 from the paper" loading="lazy" />
 
 **Table 4. Final comparison on 500 held-out questions from the HotpotQA development corpus.**
 
-![Table 4: graphical chart of the paper results](../../kg2rag-table4.svg)
+<img src="../../kg2rag-table4.svg" alt="Table 4: graphical chart of the paper results" loading="lazy" />
 
 **Table 5. Paired bootstrap uncertainty for held-out score differences (path minus baseline).**
 
-![Table 5: graphical chart of the paper results](../../kg2rag-table5.svg)
+<img src="../../kg2rag-table5.svg" alt="Table 5: graphical chart of the paper results" loading="lazy" />
 
 ### 5.2 Speedup
 
@@ -134,19 +134,19 @@ In the 30-question timing run, path retrieval was faster but used more tokens: 3
 
 **Figure 3. Paired bootstrap 95% intervals for held-out score changes.** The dashed line marks no change. The answer F1 and precision intervals include zero; supporting-fact recall and F1 intervals do not.
 
-![Figure 3 from the paper](../../kg2rag-figure3.svg)
+<img src="../../kg2rag-figure3.svg" alt="Figure 3 from the paper" loading="lazy" />
 
 **Table 6. Matched-placement timing check on the same 30 held-out questions.**
 
-![Table 6: graphical chart of the paper results](../../kg2rag-table6.svg)
+<img src="../../kg2rag-table6.svg" alt="Table 6: graphical chart of the paper results" loading="lazy" />
 
 **Figure 4. Observed query latency in two separate comparisons.** The 30-question check had matched observed GPU placement. The 500-question run did not have verified matching placement, so its larger sample does not make it the cleaner timing estimate.
 
-![Figure 4 from the paper](../../kg2rag-figure4.svg)
+<img src="../../kg2rag-figure4.svg" alt="Figure 4 from the paper" loading="lazy" />
 
 **Figure 5. Matched 30-question timing sample.** Path retrieval took less time but used more tokens on average. Lower-left would be better on both measures.
 
-![Figure 5 from the paper](../../kg2rag-figure5.svg)
+<img src="../../kg2rag-figure5.svg" alt="Figure 5 from the paper" loading="lazy" />
 
 ## 6 Discussion
 
