@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+<rect width="1000" height="430" fill="#000000"/>
+<rect x="12" y="12" width="976" height="406" rx="8" fill="#101010" stroke="#242424"/>
+<text x="40" y="52" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" letter-spacing="1">TABLE 5 · PAIRED BOOTSTRAP · 95% INTERVALS</text>
+<line x1="370" y1="74" x2="370" y2="360" stroke="#a3a3a3" stroke-dasharray="5 5"/>
+<text x="40" y="105" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Answer exact match</text>
+<line x1="227.0" y1="100" x2="469.0" y2="100" stroke="#c9a86a" stroke-width="5"/>
+<circle cx="348.0" cy="100" r="7" fill="#e8e4dc" stroke="#c9a86a" stroke-width="2"/>
+<text x="735" y="105" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">-0.40 [-2.60, +1.80] pp</text>
+<text x="40" y="157" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Answer F1</text>
+<line x1="307.3" y1="152" x2="549.3" y2="152" stroke="#c9a86a" stroke-width="5"/>
+<circle cx="428.9" cy="152" r="7" fill="#e8e4dc" stroke="#c9a86a" stroke-width="2"/>
+<text x="735" y="157" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">+1.07 [-1.14, +3.26] pp</text>
+<text x="40" y="209" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">SF precision</text>
+<line x1="305.6" y1="204" x2="456.9" y2="204" stroke="#c9a86a" stroke-width="5"/>
+<circle cx="382.1" cy="204" r="7" fill="#e8e4dc" stroke="#c9a86a" stroke-width="2"/>
+<text x="735" y="209" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">+0.22 [-1.17, +1.58] pp</text>
+<text x="40" y="261" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">SF recall</text>
+<line x1="500.9" y1="256" x2="711.0" y2="256" stroke="#c9a86a" stroke-width="5"/>
+<circle cx="604.3" cy="256" r="7" fill="#e8e4dc" stroke="#c9a86a" stroke-width="2"/>
+<text x="735" y="261" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">+4.26 [+2.38, +6.20] pp</text>
+<text x="40" y="313" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">SF F1</text>
+<line x1="383.8" y1="308" x2="546.0" y2="308" stroke="#c9a86a" stroke-width="5"/>
+<circle cx="462.9" cy="308" r="7" fill="#e8e4dc" stroke="#c9a86a" stroke-width="2"/>
+<text x="735" y="313" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">+1.69 [+0.25, +3.20] pp</text>
+<text x="40" y="390" fill="#a3a3a3" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">← lower than baseline</text>
+<text x="390" y="390" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">0 · no change</text>
+<text x="795" y="390" fill="#a3a3a3" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">higher →</text>
+</svg>

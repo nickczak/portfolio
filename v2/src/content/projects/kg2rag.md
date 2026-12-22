@@ -28,15 +28,7 @@ The first two questions are about whether the selected evidence is useful and wh
 
 **Table 1. Selection methods implemented in the project. The final held-out comparison evaluates `path_reuse`.**
 
-| Method | What happens after graph expansion |
-| --- | --- |
-| Baseline | Original KG grouping, BGE group reranking, and evidence selection. |
-| SEM | Remove candidates below a MiniLM cosine-similarity threshold. |
-| CROSS | Filter candidates by the raw MiniLM cross-encoder score. |
-| SEM then CROSS | Apply CROSS to the sentences that remain after SEM. |
-| Joint | Combine SEM and CROSS rank percentiles and apply a sentence cap. |
-| Reuse | Reuse native cosine and BGE group scores during graph organization. |
-| Path reuse | Rank endpoints with native cosine and BGE; keep shortest seed-rooted paths under the sentence cap. |
+![Table 1: graphical chart of the paper results](../../kg2rag-table1.svg)
 
 ## 2 Background and project scope
 
@@ -84,14 +76,7 @@ I measured answer exact match and token-level F1, plus supporting-fact precision
 
 **Table 2. Initial filters on the 50-question development sample. Evidence precision and recall are percentages; sentence count is the per-question mean.**
 
-| Method | Answer F1 | SF precision | SF recall | Sentences |
-| --- | ---: | ---: | ---: | ---: |
-| Original baseline | 52.55% | 21.30% | 83.00% | 9.58 |
-| SEM, threshold 0.50 | 43.23% | 36.67% | 58.20% | 5.38 |
-| SEM, threshold 0.30 | 52.07% | 22.29% | 77.93% | 8.76 |
-| CROSS, threshold 0.50 | 56.75% | 42.96% | 68.30% | 4.90 |
-| SEM then CROSS | 53.61% | 42.46% | 66.63% | 4.82 |
-| Joint rank, cap 5 | 55.69% | 37.03% | 73.70% | 4.74 |
+![Table 2: graphical chart of the paper results](../../kg2rag-table2.svg)
 
 ## 4 Development results
 
@@ -113,12 +98,7 @@ The tuning numbers look good, but I used this sample to choose the settings. I k
 
 **Table 3. Baseline and selected path configuration on the 500-question tuning sample.**
 
-| Metric | Baseline | Path retrieval | Change |
-| --- | ---: | ---: | ---: |
-| Answer exact match | 42.60% | 44.60% | +2.00 pp |
-| Answer F1 | 56.79% | 58.60% | +1.81 pp |
-| Supporting-fact recall | 69.86% | 77.60% | +7.74 pp |
-| Supporting-fact F1 | 53.00% | 56.68% | +3.68 pp |
+![Table 3: graphical chart of the paper results](../../kg2rag-table3.svg)
 
 ## 5 Held-out results
 
@@ -134,28 +114,15 @@ This makes me more cautious about the quality results. The intervals for answer 
 
 **Figure 2. Held-out metric comparison.** The path method’s clearest quality gain is supporting-fact recall. The precision change is very small, and exact match is slightly lower.
 
-![Figure 2 from the paper](/kg2rag-figure2.svg)
+![Figure 2 from the paper](../../kg2rag-figure2.svg)
 
 **Table 4. Final comparison on 500 held-out questions from the HotpotQA development corpus.**
 
-| Metric | Baseline | Path retrieval | Change |
-| --- | ---: | ---: | ---: |
-| Answer exact match | 46.00% | 45.60% | −0.40 pp |
-| Answer F1 | 57.96% | 59.03% | +1.07 pp |
-| Supporting-fact precision | 45.08% | 45.30% | +0.22 pp |
-| Supporting-fact recall | 73.24% | 77.50% | +4.26 pp |
-| Supporting-fact F1 | 54.69% | 56.38% | +1.69 pp |
-| Mean total tokens/question | 318.50 | 325.47 | +2.2% |
+![Table 4: graphical chart of the paper results](../../kg2rag-table4.svg)
 
 **Table 5. Paired bootstrap uncertainty for held-out score differences (path minus baseline).**
 
-| Metric | Difference | 95% interval |
-| --- | ---: | ---: |
-| Answer exact match | −0.40 pp | [−2.60, +1.80] |
-| Answer F1 | +1.07 pp | [−1.14, +3.26] |
-| SF precision | +0.22 pp | [−1.17, +1.58] |
-| SF recall | +4.26 pp | [+2.38, +6.20] |
-| SF F1 | +1.69 pp | [+0.25, +3.20] |
+![Table 5: graphical chart of the paper results](../../kg2rag-table5.svg)
 
 ### 5.2 Speedup
 
@@ -167,24 +134,19 @@ In the 30-question timing run, path retrieval was faster but used more tokens: 3
 
 **Figure 3. Paired bootstrap 95% intervals for held-out score changes.** The dashed line marks no change. The answer F1 and precision intervals include zero; supporting-fact recall and F1 intervals do not.
 
-![Figure 3 from the paper](/kg2rag-figure3.svg)
+![Figure 3 from the paper](../../kg2rag-figure3.svg)
 
 **Table 6. Matched-placement timing check on the same 30 held-out questions.**
 
-| Metric | Baseline | Path retrieval |
-| --- | ---: | ---: |
-| Mean query latency | 13.06 s | 2.89 s |
-| Median query latency | 12.69 s | 2.80 s |
-| Mean full pipeline/question | 15.35 s | 5.21 s |
-| Mean Ollama generation | 0.35 s | 0.33 s |
+![Table 6: graphical chart of the paper results](../../kg2rag-table6.svg)
 
 **Figure 4. Observed query latency in two separate comparisons.** The 30-question check had matched observed GPU placement. The 500-question run did not have verified matching placement, so its larger sample does not make it the cleaner timing estimate.
 
-![Figure 4 from the paper](/kg2rag-figure4.svg)
+![Figure 4 from the paper](../../kg2rag-figure4.svg)
 
 **Figure 5. Matched 30-question timing sample.** Path retrieval took less time but used more tokens on average. Lower-left would be better on both measures.
 
-![Figure 5 from the paper](/kg2rag-figure5.svg)
+![Figure 5 from the paper](../../kg2rag-figure5.svg)
 
 ## 6 Discussion
 

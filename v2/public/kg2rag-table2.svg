@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560"><rect width="1200" height="560" fill="#000000"/><rect x="12" y="12" width="1176" height="536" rx="8" fill="#101010" stroke="#242424"/><text x="40" y="52" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" letter-spacing="1">TABLE 2 · INITIAL FILTERS · 50 QUESTIONS</text>
+<text x="300" y="96" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">Answer F1</text>
+<text x="510" y="96" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">SF precision</text>
+<text x="720" y="96" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">SF recall</text>
+<text x="930" y="96" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">Sentences</text>
+<text x="40" y="149" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">Original baseline</text>
+<rect x="300" y="133" width="145" height="14" rx="2" fill="#242424"/><rect x="300" y="133" width="76.2" height="14" rx="2" fill="#e8e4dc"/><text x="450" y="145" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">52.55</text>
+<rect x="510" y="133" width="145" height="14" rx="2" fill="#242424"/><rect x="510" y="133" width="30.9" height="14" rx="2" fill="#e8e4dc"/><text x="660" y="145" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">21.30</text>
+<rect x="720" y="133" width="145" height="14" rx="2" fill="#242424"/><rect x="720" y="133" width="120.3" height="14" rx="2" fill="#e8e4dc"/><text x="870" y="145" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">83.00</text>
+<rect x="930" y="133" width="145" height="14" rx="2" fill="#242424"/><rect x="930" y="133" width="138.9" height="14" rx="2" fill="#e8e4dc"/><text x="1080" y="145" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">9.58</text>
+<line x1="40" y1="164" x2="1145" y2="164" stroke="#242424"/>
+<text x="40" y="211" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">SEM · threshold 0.50</text>
+<rect x="300" y="195" width="145" height="14" rx="2" fill="#242424"/><rect x="300" y="195" width="62.7" height="14" rx="2" fill="#c9a86a"/><text x="450" y="207" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">43.23</text>
+<rect x="510" y="195" width="145" height="14" rx="2" fill="#242424"/><rect x="510" y="195" width="53.2" height="14" rx="2" fill="#c9a86a"/><text x="660" y="207" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">36.67</text>
+<rect x="720" y="195" width="145" height="14" rx="2" fill="#242424"/><rect x="720" y="195" width="84.4" height="14" rx="2" fill="#c9a86a"/><text x="870" y="207" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">58.20</text>
+<rect x="930" y="195" width="145" height="14" rx="2" fill="#242424"/><rect x="930" y="195" width="78.0" height="14" rx="2" fill="#c9a86a"/><text x="1080" y="207" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">5.38</text>
+<line x1="40" y1="226" x2="1145" y2="226" stroke="#242424"/>
+<text x="40" y="273" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">SEM · threshold 0.30</text>
+<rect x="300" y="257" width="145" height="14" rx="2" fill="#242424"/><rect x="300" y="257" width="75.5" height="14" rx="2" fill="#c9a86a"/><text x="450" y="269" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">52.07</text>
+<rect x="510" y="257" width="145" height="14" rx="2" fill="#242424"/><rect x="510" y="257" width="32.3" height="14" rx="2" fill="#c9a86a"/><text x="660" y="269" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">22.29</text>
+<rect x="720" y="257" width="145" height="14" rx="2" fill="#242424"/><rect x="720" y="257" width="113.0" height="14" rx="2" fill="#c9a86a"/><text x="870" y="269" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">77.93</text>
+<rect x="930" y="257" width="145" height="14" rx="2" fill="#242424"/><rect x="930" y="257" width="127.0" height="14" rx="2" fill="#c9a86a"/><text x="1080" y="269" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">8.76</text>
+<line x1="40" y1="288" x2="1145" y2="288" stroke="#242424"/>
+<text x="40" y="335" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">CROSS · threshold 0.50</text>
+<rect x="300" y="319" width="145" height="14" rx="2" fill="#242424"/><rect x="300" y="319" width="82.3" height="14" rx="2" fill="#c9a86a"/><text x="450" y="331" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">56.75</text>
+<rect x="510" y="319" width="145" height="14" rx="2" fill="#242424"/><rect x="510" y="319" width="62.3" height="14" rx="2" fill="#c9a86a"/><text x="660" y="331" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">42.96</text>
+<rect x="720" y="319" width="145" height="14" rx="2" fill="#242424"/><rect x="720" y="319" width="99.0" height="14" rx="2" fill="#c9a86a"/><text x="870" y="331" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">68.30</text>
+<rect x="930" y="319" width="145" height="14" rx="2" fill="#242424"/><rect x="930" y="319" width="71.0" height="14" rx="2" fill="#c9a86a"/><text x="1080" y="331" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">4.90</text>
+<line x1="40" y1="350" x2="1145" y2="350" stroke="#242424"/>
+<text x="40" y="397" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">SEM then CROSS</text>
+<rect x="300" y="381" width="145" height="14" rx="2" fill="#242424"/><rect x="300" y="381" width="77.7" height="14" rx="2" fill="#c9a86a"/><text x="450" y="393" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">53.61</text>
+<rect x="510" y="381" width="145" height="14" rx="2" fill="#242424"/><rect x="510" y="381" width="61.6" height="14" rx="2" fill="#c9a86a"/><text x="660" y="393" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">42.46</text>
+<rect x="720" y="381" width="145" height="14" rx="2" fill="#242424"/><rect x="720" y="381" width="96.6" height="14" rx="2" fill="#c9a86a"/><text x="870" y="393" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">66.63</text>
+<rect x="930" y="381" width="145" height="14" rx="2" fill="#242424"/><rect x="930" y="381" width="69.9" height="14" rx="2" fill="#c9a86a"/><text x="1080" y="393" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">4.82</text>
+<line x1="40" y1="412" x2="1145" y2="412" stroke="#242424"/>
+<text x="40" y="459" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">Joint rank · cap 5</text>
+<rect x="300" y="443" width="145" height="14" rx="2" fill="#242424"/><rect x="300" y="443" width="80.8" height="14" rx="2" fill="#c9a86a"/><text x="450" y="455" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">55.69</text>
+<rect x="510" y="443" width="145" height="14" rx="2" fill="#242424"/><rect x="510" y="443" width="53.7" height="14" rx="2" fill="#c9a86a"/><text x="660" y="455" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">37.03</text>
+<rect x="720" y="443" width="145" height="14" rx="2" fill="#242424"/><rect x="720" y="443" width="106.9" height="14" rx="2" fill="#c9a86a"/><text x="870" y="455" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">73.70</text>
+<rect x="930" y="443" width="145" height="14" rx="2" fill="#242424"/><rect x="930" y="443" width="68.7" height="14" rx="2" fill="#c9a86a"/><text x="1080" y="455" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">4.74</text>
+<line x1="40" y1="474" x2="1145" y2="474" stroke="#242424"/>
+<text x="40" y="525" fill="#a3a3a3" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">Bar scales: answer F1, evidence precision and recall 0–100%; mean sentence count 0–10.</text></svg>

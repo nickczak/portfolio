@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="485" viewBox="0 0 1000 485">
+<rect width="1000" height="485" fill="#000000"/>
+<rect x="12" y="12" width="976" height="461" rx="8" fill="#101010" stroke="#242424"/>
+<text x="40" y="52" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" letter-spacing="1">TABLE 4 · HELD-OUT RESULTS · 500 QUESTIONS</text>
+<rect x="700" y="28" width="14" height="14" fill="#e8e4dc"/>
+<text x="720" y="41" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">Baseline</text>
+<rect x="815" y="28" width="14" height="14" fill="#c9a86a"/>
+<text x="835" y="41" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">Path</text>
+<text x="40" y="104.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Answer exact match</text>
+<rect x="300" y="82.0" width="385.00" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="101.0" width="381.65" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="95.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">46.00</text>
+<text x="810" y="114.0" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">45.60</text>
+<line x1="300" y1="124.0" x2="900" y2="124.0" stroke="#242424"/>
+<text x="40" y="164.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Answer F1</text>
+<rect x="300" y="142.0" width="378.02" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="161.0" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="155.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">57.96</text>
+<text x="810" y="174.0" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">59.03</text>
+<line x1="300" y1="184.0" x2="900" y2="184.0" stroke="#242424"/>
+<text x="40" y="224.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Supporting-fact precision</text>
+<rect x="300" y="202.0" width="383.13" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="221.0" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="215.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">45.08</text>
+<text x="810" y="234.0" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">45.30</text>
+<line x1="300" y1="244.0" x2="900" y2="244.0" stroke="#242424"/>
+<text x="40" y="284.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Supporting-fact recall</text>
+<rect x="300" y="262.0" width="363.84" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="281.0" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="275.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">73.24</text>
+<text x="810" y="294.0" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">77.50</text>
+<line x1="300" y1="304.0" x2="900" y2="304.0" stroke="#242424"/>
+<text x="40" y="344.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Supporting-fact F1</text>
+<rect x="300" y="322.0" width="373.46" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="341.0" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="335.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">54.69</text>
+<text x="810" y="354.0" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">56.38</text>
+<line x1="300" y1="364.0" x2="900" y2="364.0" stroke="#242424"/>
+<text x="40" y="404.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Mean total tokens / question</text>
+<rect x="300" y="382.0" width="376.76" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="401.0" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="395.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">318.50</text>
+<text x="810" y="414.0" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">325.47</text>
+<line x1="300" y1="424.0" x2="900" y2="424.0" stroke="#242424"/>
+</svg>

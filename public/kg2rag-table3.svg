@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+<rect width="1000" height="360" fill="#000000"/>
+<rect x="12" y="12" width="976" height="336" rx="8" fill="#101010" stroke="#242424"/>
+<text x="40" y="52" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" letter-spacing="1">TABLE 3 · TUNING SAMPLE · 500 QUESTIONS</text>
+<rect x="700" y="28" width="14" height="14" fill="#e8e4dc"/>
+<text x="720" y="41" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">Baseline</text>
+<rect x="815" y="28" width="14" height="14" fill="#c9a86a"/>
+<text x="835" y="41" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">Path</text>
+<text x="40" y="104.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Answer exact match</text>
+<rect x="300" y="82.0" width="367.74" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="101.0" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="95.0" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">42.60%</text>
+<text x="810" y="114.0" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">44.60%</text>
+<line x1="300" y1="124.0" x2="900" y2="124.0" stroke="#242424"/>
+<text x="40" y="162.75" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Answer F1</text>
+<rect x="300" y="140.75" width="373.11" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="159.75" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="153.75" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">56.79%</text>
+<text x="810" y="172.75" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">58.60%</text>
+<line x1="300" y1="182.75" x2="900" y2="182.75" stroke="#242424"/>
+<text x="40" y="221.5" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Supporting-fact recall</text>
+<rect x="300" y="199.5" width="346.60" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="218.5" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="212.5" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">69.86%</text>
+<text x="810" y="231.5" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">77.60%</text>
+<line x1="300" y1="241.5" x2="900" y2="241.5" stroke="#242424"/>
+<text x="40" y="280.25" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal">Supporting-fact F1</text>
+<rect x="300" y="258.25" width="360.00" height="15" rx="2" fill="#e8e4dc"/>
+<rect x="300" y="277.25" width="385.00" height="15" rx="2" fill="#c9a86a"/>
+<text x="710" y="271.25" fill="#e8e4dc" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">53.00%</text>
+<text x="810" y="290.25" fill="#c9a86a" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="normal">56.68%</text>
+<line x1="300" y1="300.25" x2="900" y2="300.25" stroke="#242424"/>
+</svg>
