@@ -44,6 +44,8 @@ For the filters, I used `all-MiniLM-L6-v2` and `cross-encoder/ms-marco-MiniLM-L6
 
 **Figure 1. Final path-aware pipeline.** Question and corpus → dense retrieval (5 seed passages) → KG expansion candidate sentences → rank endpoints (70% BGE + 30% cosine) → keep shortest seed-rooted paths (4-sentence cap) → Llama 3 answer. The edge graph is built from shared entities in extracted candidate triples and connects ranked endpoints back to the original dense seeds.
 
+<img src="../../kg2rag-figure1.svg" alt="Pipeline diagram showing question and corpus through dense retrieval, knowledge graph expansion, endpoint ranking, shortest seed-rooted path selection, and Llama 3 answer generation." loading="lazy" />
+
 ## 3 Method
 
 ### 3.1 Baseline pipeline
@@ -114,7 +116,7 @@ This makes me more cautious about the quality results. The intervals for answer 
 
 **Figure 2. Held-out metric comparison.** The path method’s clearest quality gain is supporting-fact recall. The precision change is very small, and exact match is slightly lower.
 
-<img src="../../kg2rag-figure2.svg" alt="Figure 2 from the paper" loading="lazy" />
+<img src="../../kg2rag-figure2.svg" alt="Grouped horizontal bar chart comparing baseline and path retrieval across exact match, answer F1, supporting-fact precision, supporting-fact recall, and supporting-fact F1 on 500 held-out questions." loading="lazy" />
 
 **Table 4. Final comparison on 500 held-out questions from the HotpotQA development corpus.**
 
@@ -132,9 +134,9 @@ I did a closer timing check on 30 of the held-out questions. Both runs showed Ll
 
 In the 30-question timing run, path retrieval was faster but used more tokens: 329.70 per question compared with 312.60 for baseline, or 5.5% more. Most of the increase came from prompt tokens, which rose from 308.10 to 325.03 per question. Completion tokens changed only from 4.50 to 4.67. Across all 500 held-out questions, the increase was smaller: 318.50 to 325.47 tokens, or 2.2%. So I didn’t meet the goal of cutting token use with these settings. The four-sentence cap controlled how many evidence sentences were selected, not how many tokens those sentences added to the prompt.
 
-**Figure 3. Paired bootstrap 95% intervals for held-out score changes.** The dashed line marks no change. The answer F1 and precision intervals include zero; supporting-fact recall and F1 intervals do not.
+**Figure 3. Paired bootstrap 95% intervals for held-out score changes.** The dashed vertical line marks no change. The answer F1 and precision intervals include zero; supporting-fact recall and F1 intervals do not.
 
-<img src="../../kg2rag-figure3.svg" alt="Figure 3 from the paper" loading="lazy" />
+<img src="../../kg2rag-figure3.svg" alt="Point estimates and paired bootstrap 95% confidence intervals for five score changes; the dashed vertical line marks zero change." loading="lazy" />
 
 **Table 6. Matched-placement timing check on the same 30 held-out questions.**
 
@@ -142,11 +144,11 @@ In the 30-question timing run, path retrieval was faster but used more tokens: 3
 
 **Figure 4. Observed query latency in two separate comparisons.** The 30-question check had matched observed GPU placement. The 500-question run did not have verified matching placement, so its larger sample does not make it the cleaner timing estimate.
 
-<img src="../../kg2rag-figure4.svg" alt="Figure 4 from the paper" loading="lazy" />
+<img src="../../kg2rag-figure4.svg" alt="Horizontal bar chart of baseline and path retrieval mean query latency for the 500-question run and the 30-question matched-placement check." loading="lazy" />
 
 **Figure 5. Matched 30-question timing sample.** Path retrieval took less time but used more tokens on average. Lower-left would be better on both measures.
 
-<img src="../../kg2rag-figure5.svg" alt="Figure 5 from the paper" loading="lazy" />
+<img src="../../kg2rag-figure5.svg" alt="Scatter plot comparing mean total tokens and mean query latency: path retrieval uses more tokens but has lower latency than baseline in the matched 30-question sample." loading="lazy" />
 
 ## 6 Discussion
 

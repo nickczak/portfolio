@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
+  <title id="title">Final path-aware KG2RAG pipeline</title>
+  <desc id="desc">Question and corpus flow through dense retrieval, knowledge graph expansion, endpoint ranking, shortest seed-rooted path selection, and Llama 3 answer generation.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#e8e4dc" stroke="#c9a86a" stroke-width="1.5">
+    <g fill="#0a0a0a">
+      <rect x="16" y="48" width="126" height="66" rx="8"/><rect x="174" y="48" width="126" height="66" rx="8"/><rect x="332" y="48" width="126" height="66" rx="8"/><rect x="490" y="48" width="126" height="66" rx="8"/><rect x="648" y="48" width="126" height="66" rx="8"/><rect x="806" y="48" width="78" height="66" rx="8"/>
+    </g>
+    <g stroke="#c9a86a" fill="none" stroke-width="2"><path d="M142 81h24m-8-7 8 7-8 7"/><path d="M300 81h24m-8-7 8 7-8 7"/><path d="M458 81h24m-8-7 8 7-8 7"/><path d="M616 81h24m-8-7 8 7-8 7"/><path d="M774 81h24m-8-7 8 7-8 7"/></g>
+    <g stroke="none" text-anchor="middle">
+      <text x="79" y="75" font-size="13">Question</text><text x="79" y="94" font-size="13">and corpus</text>
+      <text x="237" y="75" font-size="13">Dense retrieval</text><text x="237" y="94" font-size="12" fill="#a3a3a3">5 seed passages</text>
+      <text x="395" y="75" font-size="13">KG expansion</text><text x="395" y="94" font-size="12" fill="#a3a3a3">candidate sentences</text>
+      <text x="553" y="75" font-size="13">Rank endpoints</text><text x="553" y="94" font-size="12" fill="#a3a3a3">70% BGE + 30% cosine</text>
+      <text x="711" y="75" font-size="13">Keep shortest</text><text x="711" y="94" font-size="12" fill="#a3a3a3">seed paths · 4 sentences</text>
+      <text x="845" y="75" font-size="13">Llama 3</text><text x="845" y="94" font-size="12" fill="#a3a3a3">answer</text>
+    </g>
+  </g>
+</svg>
