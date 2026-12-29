@@ -26,7 +26,7 @@ On The Money is a self-hosted finance tracker made of three pieces: a React fron
 │ BCrypt · session tokens · auth             │     │ quotes · symbols   │
 │ FinnHub client · MC engine client          │────▶│ indices · candles  │
 │ Plaid client (link · sync)                 │──┐  │ stock data API     │
-│ Render · Docker                            │  │  └────────────────────┘
+│ Home server VM · Docker                    │  │  └────────────────────┘
 └──────────┬───────────────────────┬─────────┘  │  ┌────────────────────┐
            │                       │            └─▶│ PLAID              │
            │                       │               │ bank linking       │
@@ -35,7 +35,7 @@ On The Money is a self-hosted finance tracker made of three pieces: a React fron
            │                       │               │ encrypted at rest  │
            │                       │               └────────────────────┘
 ┌──────────┯─────────┐  ┌──────────┯─────────┐
-│ C++17 ENGINE       │  │ POSTGRESQL (Vercel) │
+│ C++17 ENGINE       │  │ POSTGRESQL          │
 │ Monte Carlo        │  │ users · sessions   │
 │ 10,000+ sim paths  │  │ accounts · txns    │
 │ only used by       │  │ net worth history  │
@@ -163,4 +163,4 @@ The component kit is deliberately small — knowing three pieces explains most o
 - **Start auth simple, design it to grow.** BCrypt hashing plus UUID token sessions covers the product today, borrowed from QuickQuill, and leaves room for a fuller auth system without re-architecting.
 - **Keep the backend boring on purpose.** Controllers, services, and JPA repositories around a plain REST/JSON API — the frontend stays simple because the API stays simple.
 - **A tiny design system is a product feature.** One token file, a three-font pairing (serif figures, sans labels), tabular numerals, and a hand-rolled SVG chart mean the engraving-style UI carries the product's identity — and when the kit fits in your head, every new screen looks like it belongs. The constraints are the design.
-- **Self-hosting is a stance.** Running the backend on Render and the database on Vercel keeps the ledger your own by default — the tracker never requires surrendering financial data to a third party.
+- **Self-hosting.** I run the Spring Boot API in Docker inside a VM on my home server. The VM keeps my public web apps separate from personal services like Nextcloud. Vercel serves the React PWA at onthemoney.site.

@@ -27,7 +27,7 @@ QuickQuill is split into three cooperating layers, glued by a single native seam
 │ Spring Data JPA repositories               │
 │ BCrypt · UUID session tokens               │
 │ thread-safe LRU cache (10k words)          │
-│ Render · Docker · PostgreSQL               │
+│ Server · Docker · PostgreSQL               │
 └──────────┬───────────────────────┬─────────┘
            │                       │   Panama FFM (native .so, no JNI)
            │                       │   Spring Data JPA
@@ -199,7 +199,7 @@ The API splits cleanly into a **public, stateless dictionary** and **account-sco
 | `GET /api/suggest/{word}` | Up to 30 "Did you mean…?" candidates judged by edit distance |
 | `GET /api/synonym/{word}` | A randomized sample of synonyms gathered across senses |
 | `GET /api/autofill/{word}?history=&suggested=` | The single best ghost-text completion, personalized by the user's history and saved words |
-| `GET /api/health` | Liveness probe for the Render deploy |
+| `GET /api/health` | Liveness probe for the Spring Boot API |
 
 ### Authentication
 
@@ -282,7 +282,7 @@ Visually QuickQuill is pure **Dark Academia**: Times New Roman throughout, a bla
 
 ## Deployment
 
-The app runs on Render and Vercel. The Angular frontend ships as a static build to Vercel at quickquill.ink, and the Spring Boot backend — containerized with Docker, backed by managed PostgreSQL — runs on Render. A Render Blueprint (`render.yaml`) defines the services, and GitHub Actions triggers builds and deploys on push.
+The app runs on my self-hosted server and Vercel. The Angular frontend ships as a static build to Vercel at quickquill.ink, and the Spring Boot backend — containerized with Docker, backed by managed PostgreSQL — runs on my self-hosted home server. The websites hosted on my server are isolated in a VM, separated from my personal server data running on services like NextCloud. This was a security decision that was made in case an adversary were to gain root on the hosted machine through my website, it would be my VM running on the server rather than my real server.
 
 This is my first web-hosted project maintained in a public repo, so deployment taught me more than almost anything else in the stack.
 

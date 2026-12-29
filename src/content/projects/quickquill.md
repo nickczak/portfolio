@@ -31,9 +31,9 @@ After creating On The Money and seeing how I wanted to keep practicing my Java s
 
 ### Deployment
 
-I wanted to manually deploy this project to a server that I had access to, so I decided to use Docker to containerize the application. This is where I really learned about CI/CD through GitHub Actions — the deployment system builds a fresh Docker image on push and deploys automatically. I also learned how to use Docker Compose to manage multiple containers and their dependencies, and how to use Docker volumes to persist data across container restarts. The app now runs on Render and Vercel: the Spring Boot backend, backed by managed PostgreSQL, is deployed to Render as a Docker image, and the Angular frontend ships as a static build to Vercel.
+I started out wanting to deploy QuickQuill by hand on my home server. I used Docker to package the Spring Boot backend and learned how to manage containers with Docker Compose and persist data with volumes. Eventually I automated the build and deployment with GitHub Actions.
 
-The only caveat is that Render's free tier stops a service after 15 minutes of inactivity, so the first request after a period of inactivity will take a while to load. But for a small website like this, it's not a big deal.
+I run the backend in a VM on my home server to keep my public web apps separate from personal services like Nextcloud. QuickQuill uses managed PostgreSQL, and I deploy the Angular frontend to Vercel as a static site at quickquill.ink.
 
 ## What I Learned
 
@@ -58,7 +58,7 @@ This was my first web-hosted project that I've built and maintained in a public 
 - **Docker / Deployment**
   - Learned how to containerize an application and automate its deployment through GitHub Actions
   - Learned how to use Docker Compose to manage multiple containers and their dependencies
-  - Learned how to use Render and Vercel to host a full-stack application, including a PostgreSQL database
+  - Learned how to connect a frontend hosted on Vercel to an API running on my home server
 
 ## Where It Stands
 
