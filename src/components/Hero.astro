@@ -2,7 +2,6 @@
 import Divider from "./Divider.astro";
 import ArticlesCarousel from "./ArticlesCarousel.astro";
 import ContributionGraph from "./ContributionGraph.astro";
-import LinuxEnvironment from "./LinuxEnvironment.astro";
 
 const socials = [
   {
@@ -54,9 +53,9 @@ const primaryStack = new Set(["C++", "Python", "Java", "Spring Boot", "AWS Lambd
     <img
       src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/self_img.png`}
       alt="Nicholas Sobchak"
-      width={1179}
-      height={2556}
-      class="float-right mb-4 ml-4 h-32 w-32 rounded-full border border-charcoal object-cover object-[65%_20%] sm:h-56 sm:w-56 md:mb-8 md:ml-10 md:h-80 md:w-80 lg:h-[22rem] lg:w-[22rem]"
+      width={900}
+      height={900}
+      class="float-right mb-4 ml-4 h-32 w-32 rounded-full border border-charcoal object-cover object-center sm:h-56 sm:w-56 md:mb-8 md:ml-10 md:h-80 md:w-80 lg:h-[22rem] lg:w-[22rem]"
     />
 
     <p class="mb-6 font-mono text-[11px] uppercase tracking-[0.35em] text-gold/80">
@@ -183,8 +182,6 @@ const primaryStack = new Set(["C++", "Python", "Java", "Spring Boot", "AWS Lambd
 </section>
 
 <ArticlesCarousel />
-
-<LinuxEnvironment />
 
 <ContributionGraph />
 

@@ -1,0 +1,136 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import Divider from "../components/Divider.astro";
+import Footer from "../components/Footer.astro";
+
+const inventory = [
+  {
+    id: "phone",
+    title: "Phone",
+    items: [
+      { label: "Device", name: "Google Pixel 9 (128 GB)", url: "https://store.google.com/product/pixel_9" },
+      { label: "Operating system", name: "GrapheneOS", url: "https://grapheneos.org/" },
+      { label: "Browser", name: "Vanadium", url: "https://grapheneos.org/features#vanadium" },
+      { label: "Launcher", name: "Olauncher", url: "https://github.com/tanujnotes/Olauncher" },
+      { label: "Keyboard", name: "FUTO Keyboard", url: "https://keyboard.futo.org/" },
+      { label: "Calendar", name: "Fossify Calendar", url: "https://f-droid.org/packages/org.fossify.calendar/" },
+      { label: "Weather", name: "Breezy Weather", url: "https://github.com/breezy-weather/breezy-weather" },
+      { label: "Maps", links: [
+        { name: "Organic Maps", url: "https://organicmaps.app/" },
+        { name: "Vela Maps", url: "https://velamaps.org/" },
+      ] },
+      { label: "File sharing", name: "LocalSend", url: "https://localsend.org/" },
+      { label: "Terminal", name: "Termux", url: "https://termux.dev/" },
+      { label: "Music", name: "Musify", url: "https://github.com/gokadzev/Musify" },
+      { label: "Local photos", name: "ReFRA", url: "https://github.com/IacobIonut01/ReFra" },
+      { label: "File sync", name: "Syncthing-Fork", url: "https://github.com/Catfriend1/syncthing-android" },
+      { label: "Music recognition", name: "Audile", url: "https://f-droid.org/packages/com.mrsep.musicrecognizer/" },
+      { label: "FOSS app store", name: "F-Droid", url: "https://f-droid.org/" },
+      { label: "Play Store client", name: "Aurora Store", url: "https://auroraoss.com/" },
+      { label: "App updates", name: "Obtainium", url: "https://github.com/ImranR98/Obtainium" },
+    ],
+  },
+  {
+    id: "privacy-security",
+    title: "Privacy & Security",
+    items: [
+      { label: "Password manager", name: "Bitwarden", url: "https://bitwarden.com/" },
+      { label: "Two-factor authentication", name: "Aegis", url: "https://getaegis.app/" },
+      { label: "Messaging", name: "Google Messages (for now)", url: "https://messages.google.com/" },
+      { label: "Email", links: [
+        { name: "Thunderbird", url: "https://www.thunderbird.net/" },
+        { name: "FairEmail", url: "https://f-droid.org/packages/eu.faircode.email/" },
+      ] },
+      { label: "VPN", name: "RiseupVPN", url: "https://riseup.net/en/vpn" },
+      { label: "DNS filtering", name: "NextDNS", url: "https://nextdns.io/" },
+      { label: "Media", name: "GrayJay", url: "https://grayjay.app/" },
+    ],
+  },
+  {
+    id: "self-hosting",
+    title: "Self-Hosting",
+    items: [
+      { label: "Server", links: [
+        { name: "Dell · 16 GB RAM · 512 GB storage", url: "https://www.dell.com/" },
+        { name: "Tailscale", url: "https://tailscale.com/" },
+      ] },
+      { label: "Cloud", name: "Nextcloud", url: "https://nextcloud.com/" },
+      { label: "Photos", name: "Immich", url: "https://immich.app/" },
+      { label: "Notes", name: "Google Keep Notes", url: "https://keep.google.com/" },
+    ],
+  },
+  {
+    id: "laptop-desktop",
+    title: "Laptop & Desktop",
+    items: [
+      { label: "Laptop OS", name: "BlackArch Linux", url: "https://blackarch.org/" },
+      { label: "Desktop OS", name: "CachyOS", url: "https://cachyos.org/" },
+      { label: "Apps", name: "Same apps as my laptop" },
+      { label: "Desktop", name: "Hyprland on Wayland", url: "https://hypr.land/" },
+      { label: "Status bar", name: "Waybar", url: "https://github.com/Alexays/Waybar" },
+      { label: "Terminal", name: "Kitty", url: "https://sw.kovidgoyal.net/kitty/" },
+      { label: "Launcher", name: "Rofi", url: "https://github.com/davatorium/rofi" },
+      { label: "Notifications", name: "Mako", url: "https://github.com/emersion/mako" },
+      { label: "Browser", name: "Helium", url: "https://helium.computer/" },
+      { label: "Office", name: "LibreOffice", url: "https://www.libreoffice.org/" },
+      { label: "Messaging and calls", name: "Google Messages (for now)", url: "https://messages.google.com/" },
+      { label: "Writing", name: "Ghostwriter", url: "https://ghostwriter.kde.org/" },
+    ],
+    link: "https://github.com/nickczak/blackarch-dotfiles",
+    linkLabel: "BlackArch dotfiles",
+  },
+];
+---
+
+<Layout
+  title="TECH I USE — NICHOLAS SOBCHAK"
+  description="The devices, operating systems, and apps I use across my phone, laptop, and desktop."
+>
+  <NavBar />
+  <main class="mx-auto w-full max-w-5xl px-6 pb-16 pt-12 md:px-10 md:pt-20">
+    <header class="max-w-3xl pb-10 md:pb-14">
+      <h1 class="font-gothic text-3xl text-bone md:text-4xl">Tech I Use</h1>
+      <p class="mt-4 max-w-2xl font-academic text-xl leading-relaxed text-parchment md:text-2xl">
+        I choose these technologies to have more control over my devices and digital footprint,
+        protect sensitive information, and reduce my risk of being compromised. I’m sharing my
+        setup to encourage others to take privacy and security seriously. Large companies keep
+        expanding how they collect, share, and monetize personal data to target people, and AI is
+        accelerating that trend.
+      </p>
+    </header>
+
+    <Divider />
+
+    <div class="inventory max-w-3xl">
+      {inventory.map(({ id, title, items, link, linkLabel }) => (
+        <section id={id} class="inventory-section scroll-mt-28" aria-labelledby={`${id}-heading`}>
+          <h2 id={`${id}-heading`} class="font-gothic text-2xl text-bone sm:text-3xl">{title}</h2>
+          <ul class="mt-4 list-disc space-y-2 pl-5 font-academic text-xl leading-relaxed text-parchment marker:text-gold md:text-2xl">
+            {items.map(({ label, name, url, links }) => (
+              <li>{label}: {links ? links.map(({ name: linkName, url: linkUrl }, index) => (
+                <Fragment>
+                  {index > 0 && " and "}
+                  <a href={linkUrl} target="_blank" rel="noopener noreferrer" class="tech-link">{linkName}</a>
+                </Fragment>
+              )) : url ? <a href={url} target="_blank" rel="noopener noreferrer" class="tech-link">{name}</a> : name}</li>
+            ))}
+          </ul>
+          {link && (
+            <p class="mt-4 font-mono text-xs">
+              <a href={link} target="_blank" rel="noopener noreferrer" class="tech-link">View {linkLabel} ↗</a>
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .inventory-section { padding: 1.8rem 0; border-bottom: 1px solid var(--color-charcoal); }
+  .inventory-section:first-child { padding-top: 2rem; }
+  .tech-link { color: var(--color-gold); text-decoration: underline; text-decoration-color: var(--color-charcoal); text-underline-offset: 4px; }
+  .tech-link:hover { text-decoration-color: var(--color-gold); }
+</style>
