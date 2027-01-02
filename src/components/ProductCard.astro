@@ -8,9 +8,10 @@ interface Props {
   href?: string;
   gif?: string;
   liveHref?: string;
+  reportHref?: string;
 }
 
-const { slug, name, description, status, stack, href = "#", gif, liveHref } = Astro.props;
+const { slug, name, description, status, stack, href = "#", gif, liveHref, reportHref } = Astro.props;
 
 const gifSrc = gif ? `${import.meta.env.BASE_URL}/${gif}` : undefined;
 const projectUrl = `${import.meta.env.BASE_URL}/projects/${slug}`;
@@ -70,6 +71,18 @@ const projectUrl = `${import.meta.env.BASE_URL}/projects/${slug}`;
             class="border border-gold/60 px-5 py-3 font-mono text-xs uppercase tracking-[0.25em] text-gold transition-colors duration-200 hover:bg-gold/10"
           >
             [ Live Site ]
+          </a>
+        )
+      }
+      {
+        reportHref && (
+          <a
+            href={reportHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="border border-charcoal px-5 py-3 font-mono text-xs uppercase tracking-[0.25em] text-faded transition-colors duration-200 hover:border-gold hover:bg-gold/10 hover:text-gold"
+          >
+            [ PDF Report ]
           </a>
         )
       }

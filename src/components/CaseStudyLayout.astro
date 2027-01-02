@@ -11,12 +11,13 @@ interface Props {
   readingTime: number;
   date: string;
   docsHref?: string;
+  docsLabel?: string;
   href?: string;
   gif?: string;
   liveHref?: string;
 }
 
-const { title, description, status, stack, readingTime, date, docsHref, href, gif, liveHref } = Astro.props;
+const { title, description, status, stack, readingTime, date, docsHref, docsLabel = "Documentation", href, gif, liveHref } = Astro.props;
 
 const gifSrc = gif ? `${import.meta.env.BASE_URL}/${gif}` : undefined;
 ---
@@ -70,9 +71,11 @@ const gifSrc = gif ? `${import.meta.env.BASE_URL}/${gif}` : undefined;
           docsHref && (
             <a
               href={docsHref}
+              target={docsHref.endsWith(".pdf") ? "_blank" : undefined}
+              rel={docsHref.endsWith(".pdf") ? "noopener noreferrer" : undefined}
               class="border border-charcoal px-5 py-3 font-mono text-xs uppercase tracking-[0.25em] text-faded transition-colors duration-200 hover:border-gold hover:bg-gold/10 hover:text-gold"
             >
-              [ Documentation ]
+              [ {docsLabel} ]
             </a>
           )
         }

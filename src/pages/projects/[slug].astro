@@ -19,7 +19,10 @@ const { Content } = await render(project);
 const doc = docByProject.get(project.id);
 const docsHref = doc
   ? `${import.meta.env.BASE_URL}/docs/${doc.id}`
-  : undefined;
+  : project.id === "kg2rag"
+    ? `${import.meta.env.BASE_URL}/kg2rag-report.pdf`
+    : undefined;
+const docsLabel = project.id === "kg2rag" ? "PDF Report" : "Documentation";
 ---
 
 <CaseStudyLayout
@@ -30,6 +33,7 @@ const docsHref = doc
   readingTime={project.data.readingTime}
   date={project.data.date}
   docsHref={docsHref}
+  docsLabel={docsLabel}
   href={project.data.href}
   gif={project.data.gif}
   liveHref={project.data.liveHref}

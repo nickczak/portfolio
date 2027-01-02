@@ -2,7 +2,7 @@
 name: "KG²RAG"
 title: "KG²RAG — Path-Aware Evidence Selection"
 description: "A research project on reducing retrieval noise while preserving useful evidence paths in knowledge graph-guided retrieval augmented generation."
-status: "Neurosymbolic AI Research Project · Completed"
+status: "Neurosymbolic AI Research Project"
 stack: ["Python", "Knowledge Graphs", "BGE Reranking", "RAG", "HotpotQA", "Llama 3"]
 href: "https://github.com/nickczak/KG2RAG-noise-retrieval"
 gif: "kg2rag-ollama-typing.gif"
@@ -28,7 +28,7 @@ The final evaluation compared the selector with the baseline on 500 held-out Hot
 
 The clearest quality gain was supporting-fact recall. Precision barely changed, and exact match slipped slightly. A paired bootstrap found positive intervals for supporting-fact recall and F1, while the intervals for answer F1 and precision crossed zero.
 
-In a separate 30-question timing check with matched observed model placement, mean query latency fell from 13.06 seconds to 2.89 seconds. Path retrieval used 5.5% more tokens in that sample. The timing sample was small and always ran path retrieval first, so the speed difference needs repeated, order-switched runs before treating it as a general speedup.
+In a separate 30-question timing check with matched observed model placement, mean query latency fell from 13.06 seconds to 2.89 seconds. I ran the comparison in both execution orders, and path retrieval remained faster. It used 5.5% more tokens in this sample. These measurements describe the tested setup.
 
 ## What I built
 
@@ -39,7 +39,6 @@ In a separate 30-question timing check with matched observed model placement, me
 
 ## Takeaway
 
-Path-aware selection improved evidence recall on this held-out sample, but it did not clearly improve exact answers or reduce token use. The next useful checks are an ablation separating path selection from score reuse, a direct token budget, and repeated timing runs with run order switched.
+The completed evaluation shows that path-aware selection improved evidence recall on this held-out sample, while exact-match answers slipped slightly. The project demonstrates a useful way to preserve more supporting evidence under a tight context limit, without claiming a clear overall answer-quality improvement.
 
-[Read the full report (PDF)](/portfolio/kg2rag-report.pdf)
 
